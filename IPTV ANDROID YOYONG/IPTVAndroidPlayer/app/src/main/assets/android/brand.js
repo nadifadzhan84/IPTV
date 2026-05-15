@@ -635,23 +635,29 @@
     if (!channel || !channel.url) {
       return false;
     }
-    var url = String(channel.url);
-    if (/\.(m3u8|mpd|mp4|m4v|webm)(\?|#|$)/i.test(url)) {
+    var url = String(channel.url).trim();
+    if (!url) {
       return false;
     }
-    if (/\.(ts)(\?|#|$)/i.test(url) || /\/mpegts(\?|#|$)/i.test(url)) {
-      return true;
+    // Native ExoPlayer adalah player utama: semua URL HTTP/HTTPS (HLS, DASH,
+    // MP4, WebM, MPEG-TS, raw Xtream tanpa ekstensi, dst) diputar lewat
+    // ExoPlayer. JWPlayer/WebView hanya dipakai sebagai shell UI.
+    return /^https?:\/\//i.test(url);
+  }
+
+  function stopJwPlayer() {
+    var player = getPlayer();
+    if (!player) {
+      return;
     }
+    try { player.pause(true); } catch (_) {}
+    try { player.stop(); } catch (_) {}
     try {
-      var parsed = new URL(url, location.href);
-      var parts = parsed.pathname.split("/").filter(Boolean);
-      var last = parts[parts.length - 1] || "";
-      return /^https?:$/i.test(parsed.protocol) &&
-        /^\d+$/.test(last.replace(/\.ts$/i, "")) &&
-        (parts.length >= 3 || parsed.port);
-    } catch (error) {
-      return false;
-    }
+      var container = document.querySelector(".jw-error-msg, .jw-overlays .jw-error, .jw-error");
+      if (container) {
+        container.style.display = "none";
+      }
+    } catch (_) {}
   }
 
   function playNativeFallback(channel, reason) {
@@ -674,8 +680,8 @@
       );
       if (result === "OK") {
         setCurrentChannel(channel);
+        stopJwPlayer();
         closeDashboard();
-        showToast("Xtream/raw stream dibuka dengan native player");
         return true;
       }
     } catch (error) {}
@@ -1702,6 +1708,17 @@
           var channel = makeChannelFromPlayerItem(item);
           if (channel) {
             setCurrentChannel(channel);
+            // Native ExoPlayer adalah player utama: divert SEGERA agar
+            // JWPlayer/HLS.js tidak menyentuh sumber streaming.
+            if (playNativeFallback(channel, "playlist")) {
+              return;
+            }
+          }
+        });
+        player.on("beforePlay", function () {
+          var channel = getCurrentChannel();
+          if (channel && playNativeFallback(channel, "beforePlay")) {
+            return;
           }
         });
         player.on("play", function () {
@@ -1709,10 +1726,19 @@
           if (channel) {
             setCurrentChannel(channel);
           }
+          if (channel && playNativeFallback(channel, "play")) {
+            return;
+          }
         });
         player.on("error", function () {
           var channel = getCurrentChannel();
           if (playNativeFallback(channel, "error")) {
+            return;
+          }
+        });
+        player.on("setupError", function () {
+          var channel = getCurrentChannel();
+          if (playNativeFallback(channel, "setupError")) {
             return;
           }
         });

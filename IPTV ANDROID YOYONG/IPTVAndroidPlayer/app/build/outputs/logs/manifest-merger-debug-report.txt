@@ -1,309 +1,327 @@
 -- Merging decision tree log ---
 provider#androidx.core.content.FileProvider
-INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:39:9-47:20
+INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:39:9-47:20
 	android:grantUriPermissions
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:43:13-47
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:43:13-47
 	android:authorities
-		INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:41:13-64
+		INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:41:13-64
 	android:exported
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:42:13-37
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:42:13-37
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:40:13-62
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:40:13-62
 manifest
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:2:1-63:12
-INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:2:1-63:12
-INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:2:1-63:12
-INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:2:1-63:12
-MERGED from [androidx.media3:media3-ui:1.4.1] C:\Users\user\.gradle\caches\transforms-4\204365e58f1a20c47d0ace015c1ef1fd\transformed\media3-ui-1.4.1\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.media3:media3-extractor:1.4.1] C:\Users\user\.gradle\caches\transforms-4\054440800efc3ff52ecfd85d9d5c824a\transformed\media3-extractor-1.4.1\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.media3:media3-container:1.4.1] C:\Users\user\.gradle\caches\transforms-4\ca2b08e1c65b96b3ba7764a5f6586a2f\transformed\media3-container-1.4.1\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.media3:media3-datasource:1.4.1] C:\Users\user\.gradle\caches\transforms-4\79731f0ca6e7bf128703b5304ac57831\transformed\media3-datasource-1.4.1\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.media3:media3-decoder:1.4.1] C:\Users\user\.gradle\caches\transforms-4\d85ab88cb05f73214609fe78804e75e3\transformed\media3-decoder-1.4.1\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.media3:media3-database:1.4.1] C:\Users\user\.gradle\caches\transforms-4\c7706e612b34ffa8167f17dc3cd171ce\transformed\media3-database-1.4.1\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.media3:media3-common:1.4.1] C:\Users\user\.gradle\caches\transforms-4\c9eb2f9ff0fcf061524749685faa9e37\transformed\media3-common-1.4.1\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.media3:media3-exoplayer:1.4.1] C:\Users\user\.gradle\caches\transforms-4\16f18429e855b1f4c91725b361200965\transformed\media3-exoplayer-1.4.1\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.media:media:1.7.0] C:\Users\user\.gradle\caches\transforms-4\5294039ef8b06d6342b7735a4be63c6d\transformed\media-1.7.0\AndroidManifest.xml:2:1-7:12
-MERGED from [androidx.recyclerview:recyclerview:1.3.0] C:\Users\user\.gradle\caches\transforms-4\caebe7d32eec6eac356be33e98a408c7\transformed\recyclerview-1.3.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.customview:customview:1.0.0] C:\Users\user\.gradle\caches\transforms-4\5f02cc8838d7cdc08e0b3c52ed876fa6\transformed\customview-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\user\.gradle\caches\transforms-4\79871300dd163d6099e3b34e22db2a95\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
-MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\user\.gradle\caches\transforms-4\9891041f140a3ee5184fa26bd5ed81c4\transformed\core-ktx-1.13.1\AndroidManifest.xml:2:1-7:12
-MERGED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:17:1-30:12
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\user\.gradle\caches\transforms-4\4e8cb392a2e6f7e65505726c63942329\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\user\.gradle\caches\transforms-4\ed25dd9e97d07e82e38d40c41dc2c2dc\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:2:1-7:12
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\user\.gradle\caches\transforms-4\693ce065e92cf2572cf246d6dad30ebf\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
-MERGED from [androidx.exifinterface:exifinterface:1.3.6] C:\Users\user\.gradle\caches\transforms-4\0468fc257db5c989ff2e1588080e9012\transformed\exifinterface-1.3.6\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\user\.gradle\caches\transforms-4\23d6e0330dafe80760beab0243f3f05f\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:17:1-55:12
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\user\.gradle\caches\transforms-4\95a6aa26119a33d7f9724767e924e53c\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
-MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\user\.gradle\caches\transforms-4\f018d518c8e116887b8650f18d651d99\transformed\tracing-1.0.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.annotation:annotation-experimental:1.4.0] C:\Users\user\.gradle\caches\transforms-4\5b2dad8d2c47b48d986e7b33928dd2ea\transformed\annotation-experimental-1.4.0\AndroidManifest.xml:2:1-7:12
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:2:1-63:12
+INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:2:1-63:12
+INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:2:1-63:12
+INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:2:1-63:12
+MERGED from [androidx.media3:media3-datasource-okhttp:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/0e08f672354e64d946dcd9ec3f67045e/transformed/media3-datasource-okhttp-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-ui:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/204365e58f1a20c47d0ace015c1ef1fd/transformed/media3-ui-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-session:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/b0e991afdd8a829a2e15f6767bc0db74/transformed/media3-session-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-extractor:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/054440800efc3ff52ecfd85d9d5c824a/transformed/media3-extractor-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-container:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/ca2b08e1c65b96b3ba7764a5f6586a2f/transformed/media3-container-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-datasource:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/79731f0ca6e7bf128703b5304ac57831/transformed/media3-datasource-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-decoder:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/d85ab88cb05f73214609fe78804e75e3/transformed/media3-decoder-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-database:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/c7706e612b34ffa8167f17dc3cd171ce/transformed/media3-database-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-common:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/c9eb2f9ff0fcf061524749685faa9e37/transformed/media3-common-1.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.media3:media3-exoplayer-hls:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/94fc6fb28c5145c923a1814a6a0da0a0/transformed/media3-exoplayer-hls-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-exoplayer-dash:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/287b529ec0666cf5c276d19acc6fadc0/transformed/media3-exoplayer-dash-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-exoplayer-smoothstreaming:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/673a68d067431f5000b6f1f67ce502df/transformed/media3-exoplayer-smoothstreaming-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-exoplayer-rtsp:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/78574801d187f5049e44bff3dbeb5334/transformed/media3-exoplayer-rtsp-1.4.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.media3:media3-exoplayer:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/16f18429e855b1f4c91725b361200965/transformed/media3-exoplayer-1.4.1/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.media:media:1.7.0] /home/ubuntu/.gradle/caches/transforms-4/5294039ef8b06d6342b7735a4be63c6d/transformed/media-1.7.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.recyclerview:recyclerview:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/caebe7d32eec6eac356be33e98a408c7/transformed/recyclerview-1.3.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/5f02cc8838d7cdc08e0b3c52ed876fa6/transformed/customview-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/79871300dd163d6099e3b34e22db2a95/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/9891041f140a3ee5184fa26bd5ed81c4/transformed/core-ktx-1.13.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/4e8cb392a2e6f7e65505726c63942329/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] /home/ubuntu/.gradle/caches/transforms-4/ed25dd9e97d07e82e38d40c41dc2c2dc/transformed/lifecycle-runtime-2.6.2/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/693ce065e92cf2572cf246d6dad30ebf/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.exifinterface:exifinterface:1.3.6] /home/ubuntu/.gradle/caches/transforms-4/0468fc257db5c989ff2e1588080e9012/transformed/exifinterface-1.3.6/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/ubuntu/.gradle/caches/transforms-4/23d6e0330dafe80760beab0243f3f05f/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/95a6aa26119a33d7f9724767e924e53c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/f018d518c8e116887b8650f18d651d99/transformed/tracing-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/ubuntu/.gradle/caches/transforms-4/5b2dad8d2c47b48d986e7b33928dd2ea/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:2:1-7:12
 	package
-		INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml
+		INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml
 	android:versionName
-		INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml
+		INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml
 	android:versionCode
-		INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml
+		INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml
 	xmlns:android
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:2:11-69
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:2:11-69
 uses-permission#android.permission.INTERNET
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:3:5-67
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:3:5-67
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:3:22-64
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:3:22-64
 uses-permission#android.permission.ACCESS_NETWORK_STATE
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:4:5-79
-MERGED from [androidx.media3:media3-common:1.4.1] C:\Users\user\.gradle\caches\transforms-4\c9eb2f9ff0fcf061524749685faa9e37\transformed\media3-common-1.4.1\AndroidManifest.xml:22:5-79
-MERGED from [androidx.media3:media3-common:1.4.1] C:\Users\user\.gradle\caches\transforms-4\c9eb2f9ff0fcf061524749685faa9e37\transformed\media3-common-1.4.1\AndroidManifest.xml:22:5-79
-MERGED from [androidx.media3:media3-exoplayer:1.4.1] C:\Users\user\.gradle\caches\transforms-4\16f18429e855b1f4c91725b361200965\transformed\media3-exoplayer-1.4.1\AndroidManifest.xml:22:5-79
-MERGED from [androidx.media3:media3-exoplayer:1.4.1] C:\Users\user\.gradle\caches\transforms-4\16f18429e855b1f4c91725b361200965\transformed\media3-exoplayer-1.4.1\AndroidManifest.xml:22:5-79
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:4:5-79
+MERGED from [androidx.media3:media3-common:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/c9eb2f9ff0fcf061524749685faa9e37/transformed/media3-common-1.4.1/AndroidManifest.xml:22:5-79
+MERGED from [androidx.media3:media3-common:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/c9eb2f9ff0fcf061524749685faa9e37/transformed/media3-common-1.4.1/AndroidManifest.xml:22:5-79
+MERGED from [androidx.media3:media3-exoplayer:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/16f18429e855b1f4c91725b361200965/transformed/media3-exoplayer-1.4.1/AndroidManifest.xml:22:5-79
+MERGED from [androidx.media3:media3-exoplayer:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/16f18429e855b1f4c91725b361200965/transformed/media3-exoplayer-1.4.1/AndroidManifest.xml:22:5-79
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:4:22-76
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:4:22-76
 uses-permission#android.permission.REQUEST_INSTALL_PACKAGES
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:5:5-83
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:5:5-83
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:5:22-80
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:5:22-80
 uses-feature#android.software.leanback
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:7:5-87
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:7:5-87
 	android:required
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:7:60-84
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:7:60-84
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:7:19-59
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:7:19-59
 uses-feature#android.hardware.touchscreen
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:8:5-90
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:8:5-90
 	android:required
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:8:63-87
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:8:63-87
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:8:19-62
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:8:19-62
 uses-feature#android.hardware.faketouch
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:9:5-88
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:9:5-88
 	android:required
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:9:61-85
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:9:61-85
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:9:19-60
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:9:19-60
 queries
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:11:5-27:15
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:11:5-27:15
 package#org.videolan.vlc
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:12:9-52
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:12:9-52
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:12:18-49
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:12:18-49
 package#com.mxtech.videoplayer.ad
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:13:9-61
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:13:9-61
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:13:18-58
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:13:18-58
 package#com.mxtech.videoplayer.pro
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:14:9-62
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:14:9-62
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:14:18-59
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:14:18-59
 intent#action:name:android.intent.action.VIEW+data:scheme:http
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:15:9-18:18
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:15:9-18:18
 action#android.intent.action.VIEW
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:16:13-65
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:16:13-65
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:16:21-62
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:16:21-62
 data
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:17:13-43
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:17:13-43
 	android:scheme
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:17:19-40
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:17:19-40
 	android:mimeType
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:25:19-77
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:25:19-77
 intent#action:name:android.intent.action.VIEW+data:scheme:https
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:19:9-22:18
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:19:9-22:18
 intent#action:name:android.intent.action.INSTALL_PACKAGE+data:mimeType:application/vnd.android.package-archive
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:23:9-26:18
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:23:9-26:18
 action#android.intent.action.INSTALL_PACKAGE
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:24:13-76
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:24:13-76
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:24:21-73
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:24:21-73
 application
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:29:5-62:19
-INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:29:5-62:19
-MERGED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:28:5-89
-MERGED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:28:5-89
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\user\.gradle\caches\transforms-4\693ce065e92cf2572cf246d6dad30ebf\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\user\.gradle\caches\transforms-4\693ce065e92cf2572cf246d6dad30ebf\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
-MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:23:5-53:19
-MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:23:5-53:19
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\user\.gradle\caches\transforms-4\95a6aa26119a33d7f9724767e924e53c\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\user\.gradle\caches\transforms-4\95a6aa26119a33d7f9724767e924e53c\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:29:5-62:19
+INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:29:5-62:19
+MERGED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:28:5-89
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/693ce065e92cf2572cf246d6dad30ebf/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/693ce065e92cf2572cf246d6dad30ebf/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/95a6aa26119a33d7f9724767e924e53c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/95a6aa26119a33d7f9724767e924e53c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
 	android:extractNativeLibs
-		INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml
+		INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml
 	android:appComponentFactory
-		ADDED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+		ADDED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:36:9-35
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:36:9-35
 	android:label
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:34:9-41
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:34:9-41
 	android:hardwareAccelerated
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:32:9-43
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:32:9-43
 	android:icon
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:33:9-45
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:33:9-45
 	android:allowBackup
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:30:9-36
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:30:9-36
 	android:banner
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:31:9-45
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:31:9-45
 	android:networkSecurityConfig
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:35:9-69
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:35:9-69
 	android:usesCleartextTraffic
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:37:9-44
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:37:9-44
 activity#com.iptv.androidplayer.MainActivity
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:49:9-61:20
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:49:9-61:20
 	android:screenOrientation
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:54:13-50
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:54:13-50
 	android:exported
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:53:13-36
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:53:13-36
 	android:configChanges
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:52:13-122
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:52:13-122
 	android:banner
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:51:13-49
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:51:13-49
 	android:theme
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:55:13-44
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:55:13-44
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:50:13-41
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:50:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER+category:name:android.intent.category.LEANBACK_LAUNCHER
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:56:13-60:29
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:56:13-60:29
 action#android.intent.action.MAIN
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:57:17-69
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:57:17-69
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:57:25-66
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:57:25-66
 category#android.intent.category.LAUNCHER
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:58:17-77
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:58:17-77
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:58:27-74
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:58:27-74
 category#android.intent.category.LEANBACK_LAUNCHER
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:59:17-86
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:59:17-86
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:59:27-83
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:59:27-83
 meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:44:13-46:54
+ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:44:13-46:54
 	android:resource
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:46:17-51
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:46:17-51
 	android:name
-		ADDED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml:45:17-67
+		ADDED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml:45:17-67
 uses-sdk
-INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml
-INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml
-MERGED from [androidx.media3:media3-ui:1.4.1] C:\Users\user\.gradle\caches\transforms-4\204365e58f1a20c47d0ace015c1ef1fd\transformed\media3-ui-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-ui:1.4.1] C:\Users\user\.gradle\caches\transforms-4\204365e58f1a20c47d0ace015c1ef1fd\transformed\media3-ui-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-extractor:1.4.1] C:\Users\user\.gradle\caches\transforms-4\054440800efc3ff52ecfd85d9d5c824a\transformed\media3-extractor-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-extractor:1.4.1] C:\Users\user\.gradle\caches\transforms-4\054440800efc3ff52ecfd85d9d5c824a\transformed\media3-extractor-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-container:1.4.1] C:\Users\user\.gradle\caches\transforms-4\ca2b08e1c65b96b3ba7764a5f6586a2f\transformed\media3-container-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-container:1.4.1] C:\Users\user\.gradle\caches\transforms-4\ca2b08e1c65b96b3ba7764a5f6586a2f\transformed\media3-container-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-datasource:1.4.1] C:\Users\user\.gradle\caches\transforms-4\79731f0ca6e7bf128703b5304ac57831\transformed\media3-datasource-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-datasource:1.4.1] C:\Users\user\.gradle\caches\transforms-4\79731f0ca6e7bf128703b5304ac57831\transformed\media3-datasource-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-decoder:1.4.1] C:\Users\user\.gradle\caches\transforms-4\d85ab88cb05f73214609fe78804e75e3\transformed\media3-decoder-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-decoder:1.4.1] C:\Users\user\.gradle\caches\transforms-4\d85ab88cb05f73214609fe78804e75e3\transformed\media3-decoder-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-database:1.4.1] C:\Users\user\.gradle\caches\transforms-4\c7706e612b34ffa8167f17dc3cd171ce\transformed\media3-database-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-database:1.4.1] C:\Users\user\.gradle\caches\transforms-4\c7706e612b34ffa8167f17dc3cd171ce\transformed\media3-database-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-common:1.4.1] C:\Users\user\.gradle\caches\transforms-4\c9eb2f9ff0fcf061524749685faa9e37\transformed\media3-common-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-common:1.4.1] C:\Users\user\.gradle\caches\transforms-4\c9eb2f9ff0fcf061524749685faa9e37\transformed\media3-common-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-exoplayer:1.4.1] C:\Users\user\.gradle\caches\transforms-4\16f18429e855b1f4c91725b361200965\transformed\media3-exoplayer-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media3:media3-exoplayer:1.4.1] C:\Users\user\.gradle\caches\transforms-4\16f18429e855b1f4c91725b361200965\transformed\media3-exoplayer-1.4.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.media:media:1.7.0] C:\Users\user\.gradle\caches\transforms-4\5294039ef8b06d6342b7735a4be63c6d\transformed\media-1.7.0\AndroidManifest.xml:5:5-44
-MERGED from [androidx.media:media:1.7.0] C:\Users\user\.gradle\caches\transforms-4\5294039ef8b06d6342b7735a4be63c6d\transformed\media-1.7.0\AndroidManifest.xml:5:5-44
-MERGED from [androidx.recyclerview:recyclerview:1.3.0] C:\Users\user\.gradle\caches\transforms-4\caebe7d32eec6eac356be33e98a408c7\transformed\recyclerview-1.3.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.recyclerview:recyclerview:1.3.0] C:\Users\user\.gradle\caches\transforms-4\caebe7d32eec6eac356be33e98a408c7\transformed\recyclerview-1.3.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.customview:customview:1.0.0] C:\Users\user\.gradle\caches\transforms-4\5f02cc8838d7cdc08e0b3c52ed876fa6\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.customview:customview:1.0.0] C:\Users\user\.gradle\caches\transforms-4\5f02cc8838d7cdc08e0b3c52ed876fa6\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\user\.gradle\caches\transforms-4\79871300dd163d6099e3b34e22db2a95\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
-MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\user\.gradle\caches\transforms-4\79871300dd163d6099e3b34e22db2a95\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
-MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\user\.gradle\caches\transforms-4\9891041f140a3ee5184fa26bd5ed81c4\transformed\core-ktx-1.13.1\AndroidManifest.xml:5:5-44
-MERGED from [androidx.core:core-ktx:1.13.1] C:\Users\user\.gradle\caches\transforms-4\9891041f140a3ee5184fa26bd5ed81c4\transformed\core-ktx-1.13.1\AndroidManifest.xml:5:5-44
-MERGED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\user\.gradle\caches\transforms-4\4e8cb392a2e6f7e65505726c63942329\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\user\.gradle\caches\transforms-4\4e8cb392a2e6f7e65505726c63942329\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\user\.gradle\caches\transforms-4\ed25dd9e97d07e82e38d40c41dc2c2dc\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:5:5-44
-MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] C:\Users\user\.gradle\caches\transforms-4\ed25dd9e97d07e82e38d40c41dc2c2dc\transformed\lifecycle-runtime-2.6.2\AndroidManifest.xml:5:5-44
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\user\.gradle\caches\transforms-4\693ce065e92cf2572cf246d6dad30ebf\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\user\.gradle\caches\transforms-4\693ce065e92cf2572cf246d6dad30ebf\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.exifinterface:exifinterface:1.3.6] C:\Users\user\.gradle\caches\transforms-4\0468fc257db5c989ff2e1588080e9012\transformed\exifinterface-1.3.6\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.exifinterface:exifinterface:1.3.6] C:\Users\user\.gradle\caches\transforms-4\0468fc257db5c989ff2e1588080e9012\transformed\exifinterface-1.3.6\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\user\.gradle\caches\transforms-4\23d6e0330dafe80760beab0243f3f05f\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\user\.gradle\caches\transforms-4\23d6e0330dafe80760beab0243f3f05f\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:21:5-44
-MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:21:5-44
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\user\.gradle\caches\transforms-4\95a6aa26119a33d7f9724767e924e53c\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\user\.gradle\caches\transforms-4\95a6aa26119a33d7f9724767e924e53c\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\user\.gradle\caches\transforms-4\f018d518c8e116887b8650f18d651d99\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\user\.gradle\caches\transforms-4\f018d518c8e116887b8650f18d651d99\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.annotation:annotation-experimental:1.4.0] C:\Users\user\.gradle\caches\transforms-4\5b2dad8d2c47b48d986e7b33928dd2ea\transformed\annotation-experimental-1.4.0\AndroidManifest.xml:5:5-44
-MERGED from [androidx.annotation:annotation-experimental:1.4.0] C:\Users\user\.gradle\caches\transforms-4\5b2dad8d2c47b48d986e7b33928dd2ea\transformed\annotation-experimental-1.4.0\AndroidManifest.xml:5:5-44
+INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml
+INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml
+MERGED from [androidx.media3:media3-datasource-okhttp:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/0e08f672354e64d946dcd9ec3f67045e/transformed/media3-datasource-okhttp-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-datasource-okhttp:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/0e08f672354e64d946dcd9ec3f67045e/transformed/media3-datasource-okhttp-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-ui:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/204365e58f1a20c47d0ace015c1ef1fd/transformed/media3-ui-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-ui:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/204365e58f1a20c47d0ace015c1ef1fd/transformed/media3-ui-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-session:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/b0e991afdd8a829a2e15f6767bc0db74/transformed/media3-session-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-session:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/b0e991afdd8a829a2e15f6767bc0db74/transformed/media3-session-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-extractor:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/054440800efc3ff52ecfd85d9d5c824a/transformed/media3-extractor-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-extractor:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/054440800efc3ff52ecfd85d9d5c824a/transformed/media3-extractor-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-container:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/ca2b08e1c65b96b3ba7764a5f6586a2f/transformed/media3-container-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-container:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/ca2b08e1c65b96b3ba7764a5f6586a2f/transformed/media3-container-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-datasource:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/79731f0ca6e7bf128703b5304ac57831/transformed/media3-datasource-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-datasource:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/79731f0ca6e7bf128703b5304ac57831/transformed/media3-datasource-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-decoder:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/d85ab88cb05f73214609fe78804e75e3/transformed/media3-decoder-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-decoder:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/d85ab88cb05f73214609fe78804e75e3/transformed/media3-decoder-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-database:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/c7706e612b34ffa8167f17dc3cd171ce/transformed/media3-database-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-database:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/c7706e612b34ffa8167f17dc3cd171ce/transformed/media3-database-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-common:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/c9eb2f9ff0fcf061524749685faa9e37/transformed/media3-common-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-common:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/c9eb2f9ff0fcf061524749685faa9e37/transformed/media3-common-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-hls:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/94fc6fb28c5145c923a1814a6a0da0a0/transformed/media3-exoplayer-hls-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-hls:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/94fc6fb28c5145c923a1814a6a0da0a0/transformed/media3-exoplayer-hls-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-dash:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/287b529ec0666cf5c276d19acc6fadc0/transformed/media3-exoplayer-dash-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-dash:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/287b529ec0666cf5c276d19acc6fadc0/transformed/media3-exoplayer-dash-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-smoothstreaming:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/673a68d067431f5000b6f1f67ce502df/transformed/media3-exoplayer-smoothstreaming-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-smoothstreaming:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/673a68d067431f5000b6f1f67ce502df/transformed/media3-exoplayer-smoothstreaming-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-rtsp:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/78574801d187f5049e44bff3dbeb5334/transformed/media3-exoplayer-rtsp-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer-rtsp:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/78574801d187f5049e44bff3dbeb5334/transformed/media3-exoplayer-rtsp-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/16f18429e855b1f4c91725b361200965/transformed/media3-exoplayer-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media3:media3-exoplayer:1.4.1] /home/ubuntu/.gradle/caches/transforms-4/16f18429e855b1f4c91725b361200965/transformed/media3-exoplayer-1.4.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.media:media:1.7.0] /home/ubuntu/.gradle/caches/transforms-4/5294039ef8b06d6342b7735a4be63c6d/transformed/media-1.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.media:media:1.7.0] /home/ubuntu/.gradle/caches/transforms-4/5294039ef8b06d6342b7735a4be63c6d/transformed/media-1.7.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/caebe7d32eec6eac356be33e98a408c7/transformed/recyclerview-1.3.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/caebe7d32eec6eac356be33e98a408c7/transformed/recyclerview-1.3.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/5f02cc8838d7cdc08e0b3c52ed876fa6/transformed/customview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/5f02cc8838d7cdc08e0b3c52ed876fa6/transformed/customview-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/79871300dd163d6099e3b34e22db2a95/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/79871300dd163d6099e3b34e22db2a95/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/9891041f140a3ee5184fa26bd5ed81c4/transformed/core-ktx-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/9891041f140a3ee5184fa26bd5ed81c4/transformed/core-ktx-1.13.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/4e8cb392a2e6f7e65505726c63942329/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/4e8cb392a2e6f7e65505726c63942329/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] /home/ubuntu/.gradle/caches/transforms-4/ed25dd9e97d07e82e38d40c41dc2c2dc/transformed/lifecycle-runtime-2.6.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.6.2] /home/ubuntu/.gradle/caches/transforms-4/ed25dd9e97d07e82e38d40c41dc2c2dc/transformed/lifecycle-runtime-2.6.2/AndroidManifest.xml:5:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/693ce065e92cf2572cf246d6dad30ebf/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/693ce065e92cf2572cf246d6dad30ebf/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.6] /home/ubuntu/.gradle/caches/transforms-4/0468fc257db5c989ff2e1588080e9012/transformed/exifinterface-1.3.6/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.6] /home/ubuntu/.gradle/caches/transforms-4/0468fc257db5c989ff2e1588080e9012/transformed/exifinterface-1.3.6/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/ubuntu/.gradle/caches/transforms-4/23d6e0330dafe80760beab0243f3f05f/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/ubuntu/.gradle/caches/transforms-4/23d6e0330dafe80760beab0243f3f05f/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/95a6aa26119a33d7f9724767e924e53c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/95a6aa26119a33d7f9724767e924e53c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/f018d518c8e116887b8650f18d651d99/transformed/tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] /home/ubuntu/.gradle/caches/transforms-4/f018d518c8e116887b8650f18d651d99/transformed/tracing-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/ubuntu/.gradle/caches/transforms-4/5b2dad8d2c47b48d986e7b33928dd2ea/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.0] /home/ubuntu/.gradle/caches/transforms-4/5b2dad8d2c47b48d986e7b33928dd2ea/transformed/annotation-experimental-1.4.0/AndroidManifest.xml:5:5-44
 	android:targetSdkVersion
-		INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml
+		INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\AndroidManifest.xml
+		INJECTED from /home/ubuntu/repos/IPTV/IPTV ANDROID YOYONG/IPTVAndroidPlayer/app/src/main/AndroidManifest.xml
 permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
-ADDED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+ADDED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
 	android:protectionLevel
-		ADDED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+		ADDED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
 	android:name
-		ADDED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+		ADDED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
 permission#com.iptv.androidplayer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
-ADDED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+ADDED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
 	android:protectionLevel
-		ADDED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+		ADDED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
 	android:name
-		ADDED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+		ADDED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
 uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
-ADDED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+ADDED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
 	android:name
-		ADDED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+		ADDED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
 uses-permission#com.iptv.androidplayer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
-ADDED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+ADDED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
 	android:name
-		ADDED from [androidx.core:core:1.13.1] C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+		ADDED from [androidx.core:core:1.13.1] /home/ubuntu/.gradle/caches/transforms-4/623dd0e109bfdfc1fe2b247ffb40cda1/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
 provider#androidx.startup.InitializationProvider
-ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:24:9-32:20
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\user\.gradle\caches\transforms-4\95a6aa26119a33d7f9724767e924e53c\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\user\.gradle\caches\transforms-4\95a6aa26119a33d7f9724767e924e53c\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/95a6aa26119a33d7f9724767e924e53c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] /home/ubuntu/.gradle/caches/transforms-4/95a6aa26119a33d7f9724767e924e53c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
 	tools:node
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:28:13-31
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:28:13-31
 	android:authorities
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:26:13-68
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:26:13-68
 	android:exported
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:27:13-37
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:27:13-37
 	android:name
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:25:13-67
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:25:13-67
 meta-data#androidx.profileinstaller.ProfileInstallerInitializer
-ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
 	android:value
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
 	android:name
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
 receiver#androidx.profileinstaller.ProfileInstallReceiver
-ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
 	android:enabled
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
 	android:exported
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
 	android:permission
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
 	android:directBootAware
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
 	android:name
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
 intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
-ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
 action#androidx.profileinstaller.action.INSTALL_PROFILE
-ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
 	android:name
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
 intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
-ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
 action#androidx.profileinstaller.action.SKIP_FILE
-ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
 	android:name
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
 intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
-ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
 action#androidx.profileinstaller.action.SAVE_PROFILE
-ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
 	android:name
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
 intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
-ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
 action#androidx.profileinstaller.action.BENCHMARK_OPERATION
-ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
 	android:name
-		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/ubuntu/.gradle/caches/transforms-4/b040d7fe32912aa38779c7c64d95457d/transformed/profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
