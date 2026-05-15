@@ -19,14 +19,22 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import androidx.core.content.FileProvider;
+import androidx.media3.common.C;
 import androidx.media3.common.MediaItem;
+import androidx.media3.common.MimeTypes;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.datasource.DefaultHttpDataSource;
+import androidx.media3.exoplayer.DefaultLoadControl;
+import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
+import androidx.media3.extractor.DefaultExtractorsFactory;
+import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory;
 import androidx.media3.ui.PlayerView;
+import android.graphics.Typeface;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -43,6 +51,9 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.ByteArrayInputStream;
@@ -94,6 +105,13 @@ public class MainActivity extends Activity {
     private FrameLayout nativePlayerContainer;
     private PlayerView nativePlayerView;
     private ExoPlayer nativePlayer;
+    private ProgressBar nativeLoadingView;
+    private TextView nativeTitleView;
+    private LinearLayout nativeErrorView;
+    private TextView nativeErrorMessageView;
+    private String nativeStreamUrl;
+    private String nativeStreamTitle;
+    private Map<String, String> nativeStreamHeaders;
     private final Map<String, String> injectedRequestHeaders = Collections.synchronizedMap(new HashMap<>());
     private long currentDownloadId = -1;
     private BroadcastReceiver downloadReceiver;
@@ -216,12 +234,53 @@ public class MainActivity extends Activity {
             }
             releaseNativePlayer();
 
+            nativeStreamUrl = streamUrl;
+            nativeStreamTitle = title;
+            nativeStreamHeaders = new HashMap<>(headers);
+
             FrameLayout container = new FrameLayout(this);
             container.setBackgroundColor(Color.BLACK);
 
             PlayerView playerView = new PlayerView(this);
             playerView.setUseController(true);
+            playerView.setShowBuffering(PlayerView.SHOW_BUFFERING_WHEN_PLAYING);
+            playerView.setKeepContentOnPlayerReset(true);
             container.addView(playerView, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+            ));
+
+            TextView titleView = new TextView(this);
+            String displayTitle = title == null || title.trim().isEmpty()
+                    ? "Yoyong Masamba TV" : title.trim();
+            titleView.setText(displayTitle);
+            titleView.setTextColor(Color.WHITE);
+            titleView.setTextSize(15);
+            titleView.setTypeface(Typeface.DEFAULT_BOLD);
+            titleView.setShadowLayer(4f, 0f, 1f, Color.argb(180, 0, 0, 0));
+            titleView.setBackgroundColor(Color.argb(140, 0, 0, 0));
+            titleView.setPadding(dp(14), dp(8), dp(14), dp(8));
+            titleView.setMaxLines(1);
+            titleView.setEllipsize(TextUtils.TruncateAt.END);
+            FrameLayout.LayoutParams titleParams = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+            titleParams.gravity = Gravity.TOP | Gravity.START;
+            titleParams.setMargins(dp(12), dp(10), dp(72), 0);
+            container.addView(titleView, titleParams);
+
+            ProgressBar loading = new ProgressBar(this);
+            loading.setIndeterminate(true);
+            FrameLayout.LayoutParams loadingParams = new FrameLayout.LayoutParams(
+                    dp(56), dp(56)
+            );
+            loadingParams.gravity = Gravity.CENTER;
+            container.addView(loading, loadingParams);
+
+            LinearLayout errorView = buildErrorOverlay();
+
+            container.addView(errorView, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
             ));
@@ -243,44 +302,243 @@ public class MainActivity extends Activity {
             ));
             webView.setVisibility(View.GONE);
 
-            Map<String, String> requestHeaders = new HashMap<>(headers);
-            String userAgent = removeHeaderIgnoreCase(requestHeaders, "User-Agent");
-            if (userAgent == null || userAgent.trim().isEmpty()) {
-                userAgent = "YoyongMasambaTV/" + BuildConfig.VERSION_NAME;
-            }
-
-            DefaultHttpDataSource.Factory httpFactory = new DefaultHttpDataSource.Factory()
-                    .setAllowCrossProtocolRedirects(true)
-                    .setConnectTimeoutMs(10000)
-                    .setReadTimeoutMs(30000)
-                    .setUserAgent(userAgent);
-            if (!requestHeaders.isEmpty()) {
-                httpFactory.setDefaultRequestProperties(requestHeaders);
-            }
-
-            ExoPlayer player = new ExoPlayer.Builder(this)
-                    .setMediaSourceFactory(new DefaultMediaSourceFactory(httpFactory))
-                    .build();
+            ExoPlayer player = buildExoPlayer(headers);
             playerView.setPlayer(player);
             player.addListener(new Player.Listener() {
                 @Override
+                public void onPlaybackStateChanged(int state) {
+                    if (nativeLoadingView == null) return;
+                    if (state == Player.STATE_READY) {
+                        nativeLoadingView.setVisibility(View.GONE);
+                        if (nativeErrorView != null) {
+                            nativeErrorView.setVisibility(View.GONE);
+                        }
+                    } else if (state == Player.STATE_BUFFERING) {
+                        nativeLoadingView.setVisibility(View.VISIBLE);
+                    } else if (state == Player.STATE_ENDED) {
+                        nativeLoadingView.setVisibility(View.GONE);
+                    }
+                }
+
+                @Override
                 public void onPlayerError(PlaybackException error) {
-                    Toast.makeText(MainActivity.this, "Native player gagal: " + error.getErrorCodeName(), Toast.LENGTH_LONG).show();
+                    showNativeError(error);
                 }
             });
-            player.setMediaItem(MediaItem.fromUri(Uri.parse(streamUrl)));
+            player.setMediaItem(buildMediaItem(streamUrl));
             player.prepare();
             player.play();
 
             nativePlayerContainer = container;
             nativePlayerView = playerView;
             nativePlayer = player;
+            nativeLoadingView = loading;
+            nativeTitleView = titleView;
             enterImmersiveMode();
-            Toast.makeText(this, "Memutar via native player", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             releaseNativePlayer();
             Toast.makeText(this, "Gagal membuka native player: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
+    }
+
+    private LinearLayout buildErrorOverlay() {
+        LinearLayout errorView = new LinearLayout(this);
+        errorView.setOrientation(LinearLayout.VERTICAL);
+        errorView.setGravity(Gravity.CENTER);
+        errorView.setBackgroundColor(Color.argb(200, 0, 0, 0));
+        errorView.setVisibility(View.GONE);
+        errorView.setPadding(dp(24), dp(24), dp(24), dp(24));
+
+        TextView errorIcon = new TextView(this);
+        errorIcon.setText("\u26A0");
+        errorIcon.setTextColor(Color.parseColor("#FF6B6B"));
+        errorIcon.setTextSize(48);
+        errorIcon.setGravity(Gravity.CENTER);
+        errorView.addView(errorIcon);
+
+        TextView errorMessage = new TextView(this);
+        errorMessage.setTextColor(Color.WHITE);
+        errorMessage.setTextSize(16);
+        errorMessage.setGravity(Gravity.CENTER);
+        errorMessage.setPadding(0, dp(10), 0, dp(18));
+        errorMessage.setText("Tidak dapat memutar channel.");
+        errorView.addView(errorMessage);
+
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setGravity(Gravity.CENTER);
+
+        Button retry = new Button(this);
+        retry.setText("Coba Lagi");
+        retry.setTextColor(Color.WHITE);
+        retry.setBackgroundColor(Color.parseColor("#1F6FEB"));
+        LinearLayout.LayoutParams retryParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        retryParams.setMargins(dp(8), 0, dp(8), 0);
+        actions.addView(retry, retryParams);
+        retry.setOnClickListener(v -> retryNativePlayer());
+
+        Button closeBtn = new Button(this);
+        closeBtn.setText("Tutup");
+        closeBtn.setTextColor(Color.WHITE);
+        closeBtn.setBackgroundColor(Color.parseColor("#444B5A"));
+        LinearLayout.LayoutParams closeBtnParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        closeBtnParams.setMargins(dp(8), 0, dp(8), 0);
+        actions.addView(closeBtn, closeBtnParams);
+        closeBtn.setOnClickListener(v -> releaseNativePlayer());
+
+        errorView.addView(actions);
+
+        nativeErrorView = errorView;
+        nativeErrorMessageView = errorMessage;
+        return errorView;
+    }
+
+    private ExoPlayer buildExoPlayer(Map<String, String> headers) {
+        Map<String, String> requestHeaders = new HashMap<>(headers);
+        String userAgent = removeHeaderIgnoreCase(requestHeaders, "User-Agent");
+        if (userAgent == null || userAgent.trim().isEmpty()) {
+            userAgent = "YoyongMasambaTV/" + BuildConfig.VERSION_NAME;
+        }
+
+        DefaultHttpDataSource.Factory httpFactory = new DefaultHttpDataSource.Factory()
+                .setAllowCrossProtocolRedirects(true)
+                .setConnectTimeoutMs(15000)
+                .setReadTimeoutMs(30000)
+                .setKeepPostFor302Redirects(true)
+                .setUserAgent(userAgent);
+        if (!requestHeaders.isEmpty()) {
+            httpFactory.setDefaultRequestProperties(requestHeaders);
+        }
+
+        DefaultExtractorsFactory extractorsFactory = new DefaultExtractorsFactory()
+                .setTsExtractorFlags(
+                        DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES
+                                | DefaultTsPayloadReaderFactory.FLAG_DETECT_ACCESS_UNITS)
+                .setConstantBitrateSeekingEnabled(true);
+
+        DefaultMediaSourceFactory mediaSourceFactory =
+                new DefaultMediaSourceFactory(this, extractorsFactory)
+                        .setDataSourceFactory(httpFactory);
+
+        DefaultRenderersFactory renderersFactory = new DefaultRenderersFactory(this)
+                .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
+                .setEnableDecoderFallback(true);
+
+        DefaultLoadControl loadControl = new DefaultLoadControl.Builder()
+                .setBufferDurationsMs(
+                        15_000,
+                        60_000,
+                        DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_MS,
+                        DefaultLoadControl.DEFAULT_BUFFER_FOR_PLAYBACK_AFTER_REBUFFER_MS)
+                .build();
+
+        return new ExoPlayer.Builder(this, renderersFactory)
+                .setMediaSourceFactory(mediaSourceFactory)
+                .setLoadControl(loadControl)
+                .setSeekBackIncrementMs(10_000)
+                .setSeekForwardIncrementMs(10_000)
+                .build();
+    }
+
+    private MediaItem buildMediaItem(String streamUrl) {
+        MediaItem.Builder builder = new MediaItem.Builder().setUri(Uri.parse(streamUrl));
+        String mime = guessMimeType(streamUrl);
+        if (mime != null) {
+            builder.setMimeType(mime);
+        }
+        if (looksLikeLiveStream(streamUrl)) {
+            builder.setLiveConfiguration(
+                    new MediaItem.LiveConfiguration.Builder()
+                            .setTargetOffsetMs(C.TIME_UNSET)
+                            .build()
+            );
+        }
+        return builder.build();
+    }
+
+    private String guessMimeType(String url) {
+        if (url == null) return null;
+        String lower = url.toLowerCase(Locale.US);
+        int q = lower.indexOf('?');
+        String path = q >= 0 ? lower.substring(0, q) : lower;
+        if (path.endsWith(".m3u8") || lower.contains(".m3u8")) {
+            return MimeTypes.APPLICATION_M3U8;
+        }
+        if (path.endsWith(".mpd") || lower.contains(".mpd")) {
+            return MimeTypes.APPLICATION_MPD;
+        }
+        if (path.endsWith(".ism") || path.endsWith(".isml") || path.contains("/manifest")) {
+            return MimeTypes.APPLICATION_SS;
+        }
+        if (path.endsWith(".ts") || lower.contains("/mpegts")) {
+            return MimeTypes.VIDEO_MP2T;
+        }
+        if (path.endsWith(".mp4") || path.endsWith(".m4v")) {
+            return MimeTypes.VIDEO_MP4;
+        }
+        if (path.endsWith(".webm")) {
+            return MimeTypes.VIDEO_WEBM;
+        }
+        if (path.endsWith(".mkv")) {
+            return MimeTypes.VIDEO_MATROSKA;
+        }
+        if (lower.startsWith("rtsp://")) {
+            return MimeTypes.APPLICATION_RTSP;
+        }
+        return null;
+    }
+
+    private boolean looksLikeLiveStream(String url) {
+        if (url == null) return false;
+        String lower = url.toLowerCase(Locale.US);
+        return lower.contains(".m3u8")
+                || lower.contains(".mpd")
+                || lower.contains("/live/")
+                || lower.contains("/mpegts")
+                || lower.contains(":8080/")
+                || lower.contains(":8000/");
+    }
+
+    private void showNativeError(PlaybackException error) {
+        if (nativeLoadingView != null) {
+            nativeLoadingView.setVisibility(View.GONE);
+        }
+        if (nativeErrorView != null && nativeErrorMessageView != null) {
+            String message = "Tidak dapat memutar channel.\nKode: "
+                    + error.getErrorCodeName();
+            if (error.getMessage() != null && !error.getMessage().isEmpty()) {
+                message = message + "\n" + error.getMessage();
+            }
+            nativeErrorMessageView.setText(message);
+            nativeErrorView.setVisibility(View.VISIBLE);
+        } else {
+            Toast.makeText(MainActivity.this,
+                    "Native player gagal: " + error.getErrorCodeName(),
+                    Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void retryNativePlayer() {
+        if (nativePlayer == null || nativeStreamUrl == null) {
+            return;
+        }
+        if (nativeErrorView != null) {
+            nativeErrorView.setVisibility(View.GONE);
+        }
+        if (nativeLoadingView != null) {
+            nativeLoadingView.setVisibility(View.VISIBLE);
+        }
+        try {
+            nativePlayer.setMediaItem(buildMediaItem(nativeStreamUrl));
+            nativePlayer.prepare();
+            nativePlayer.play();
+        } catch (Exception ignored) {}
     }
 
     private void releaseNativePlayer() {
@@ -298,6 +556,13 @@ public class MainActivity extends Activity {
             } catch (Exception ignored) {}
             nativePlayerContainer = null;
         }
+        nativeLoadingView = null;
+        nativeTitleView = null;
+        nativeErrorView = null;
+        nativeErrorMessageView = null;
+        nativeStreamUrl = null;
+        nativeStreamTitle = null;
+        nativeStreamHeaders = null;
         if (webView != null) {
             webView.setVisibility(View.VISIBLE);
         }
