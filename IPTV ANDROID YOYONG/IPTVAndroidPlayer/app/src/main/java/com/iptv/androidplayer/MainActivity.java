@@ -20,12 +20,21 @@ import android.os.Bundle;
 import android.os.Environment;
 import androidx.core.content.FileProvider;
 import androidx.media3.common.MediaItem;
+import androidx.media3.common.MimeTypes;
 import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.datasource.DefaultHttpDataSource;
 import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.dash.DashMediaSource;
+import androidx.media3.exoplayer.hls.HlsMediaSource;
+import androidx.media3.exoplayer.rtsp.RtspMediaSource;
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
+import androidx.media3.exoplayer.source.MediaSource;
+import androidx.media3.exoplayer.source.ProgressiveMediaSource;
+import androidx.media3.extractor.DefaultExtractorsFactory;
+import androidx.media3.extractor.ts.DefaultTsPayloadReaderFactory;
+import androidx.media3.extractor.ts.TsExtractor;
 import androidx.media3.ui.PlayerView;
 import android.view.Gravity;
 import android.view.View;
@@ -94,6 +103,10 @@ public class MainActivity extends Activity {
     private FrameLayout nativePlayerContainer;
     private PlayerView nativePlayerView;
     private ExoPlayer nativePlayer;
+    private String nativePlayerStreamUrl;
+    private Map<String, String> nativePlayerHeaders;
+    private String nativePlayerUserAgent;
+    private boolean nativePlayerFallbackTried;
     private final Map<String, String> injectedRequestHeaders = Collections.synchronizedMap(new HashMap<>());
     private long currentDownloadId = -1;
     private BroadcastReceiver downloadReceiver;
@@ -249,37 +262,160 @@ public class MainActivity extends Activity {
                 userAgent = "YoyongMasambaTV/" + BuildConfig.VERSION_NAME;
             }
 
-            DefaultHttpDataSource.Factory httpFactory = new DefaultHttpDataSource.Factory()
-                    .setAllowCrossProtocolRedirects(true)
-                    .setConnectTimeoutMs(10000)
-                    .setReadTimeoutMs(30000)
-                    .setUserAgent(userAgent);
-            if (!requestHeaders.isEmpty()) {
-                httpFactory.setDefaultRequestProperties(requestHeaders);
-            }
+            DefaultHttpDataSource.Factory httpFactory = buildHttpDataSourceFactory(userAgent, requestHeaders);
+            DefaultMediaSourceFactory mediaSourceFactory = new DefaultMediaSourceFactory(httpFactory);
 
             ExoPlayer player = new ExoPlayer.Builder(this)
-                    .setMediaSourceFactory(new DefaultMediaSourceFactory(httpFactory))
+                    .setMediaSourceFactory(mediaSourceFactory)
                     .build();
             playerView.setPlayer(player);
             player.addListener(new Player.Listener() {
                 @Override
                 public void onPlayerError(PlaybackException error) {
-                    Toast.makeText(MainActivity.this, "Native player gagal: " + error.getErrorCodeName(), Toast.LENGTH_LONG).show();
+                    if (!nativePlayerFallbackTried && nativePlayer != null && nativePlayerStreamUrl != null) {
+                        nativePlayerFallbackTried = true;
+                        Toast.makeText(MainActivity.this,
+                                "Native player retry MPEG-TS (" + error.getErrorCodeName() + ")",
+                                Toast.LENGTH_SHORT).show();
+                        retryAsProgressiveMpegTs();
+                    } else {
+                        Toast.makeText(MainActivity.this,
+                                "Native player gagal: " + error.getErrorCodeName(),
+                                Toast.LENGTH_LONG).show();
+                    }
                 }
             });
-            player.setMediaItem(MediaItem.fromUri(Uri.parse(streamUrl)));
+
+            MediaSource mediaSource = buildMediaSourceForUrl(streamUrl, httpFactory);
+            if (mediaSource != null) {
+                player.setMediaSource(mediaSource);
+            } else {
+                player.setMediaItem(buildMediaItemForUrl(streamUrl));
+            }
             player.prepare();
             player.play();
 
             nativePlayerContainer = container;
             nativePlayerView = playerView;
             nativePlayer = player;
+            nativePlayerStreamUrl = streamUrl;
+            nativePlayerHeaders = requestHeaders;
+            nativePlayerUserAgent = userAgent;
+            nativePlayerFallbackTried = false;
             enterImmersiveMode();
             Toast.makeText(this, "Memutar via native player", Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             releaseNativePlayer();
             Toast.makeText(this, "Gagal membuka native player: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private DefaultHttpDataSource.Factory buildHttpDataSourceFactory(
+            String userAgent,
+            Map<String, String> requestHeaders
+    ) {
+        DefaultHttpDataSource.Factory httpFactory = new DefaultHttpDataSource.Factory()
+                .setAllowCrossProtocolRedirects(true)
+                .setConnectTimeoutMs(10000)
+                .setReadTimeoutMs(30000)
+                .setUserAgent(userAgent);
+        if (requestHeaders != null && !requestHeaders.isEmpty()) {
+            httpFactory.setDefaultRequestProperties(requestHeaders);
+        }
+        return httpFactory;
+    }
+
+    private MediaItem buildMediaItemForUrl(String streamUrl) {
+        MediaItem.Builder builder = new MediaItem.Builder().setUri(Uri.parse(streamUrl));
+        String mime = inferMimeType(streamUrl);
+        if (mime != null) {
+            builder.setMimeType(mime);
+        }
+        return builder.build();
+    }
+
+    private String inferMimeType(String streamUrl) {
+        if (streamUrl == null) return null;
+        String lower = streamUrl.toLowerCase(Locale.US);
+        if (lower.contains(".m3u8")) return MimeTypes.APPLICATION_M3U8;
+        if (lower.contains(".mpd")) return MimeTypes.APPLICATION_MPD;
+        if (lower.contains(".ism") || lower.contains(".isml")) return MimeTypes.APPLICATION_SS;
+        if (lower.startsWith("rtsp://") || lower.startsWith("rtmp://")) return MimeTypes.APPLICATION_RTSP;
+        if (lower.endsWith(".ts") || lower.contains("/mpegts")) return MimeTypes.VIDEO_MP2T;
+        // Tanpa ekstensi yang dikenal -> kemungkinan besar Xtream raw MPEG-TS.
+        try {
+            Uri uri = Uri.parse(streamUrl);
+            String path = uri.getPath();
+            if (path != null) {
+                String last = path;
+                int slash = last.lastIndexOf('/');
+                if (slash >= 0) last = last.substring(slash + 1);
+                boolean noWebExt = !last.matches("(?i).+\\.(html?|xml|json|js|css|jpe?g|png|gif|svg|webp|txt|pdf|mp4|m4v|webm|mov|mkv)$");
+                if (noWebExt) {
+                    return MimeTypes.VIDEO_MP2T;
+                }
+            }
+        } catch (Exception ignored) {}
+        return null;
+    }
+
+    private MediaSource buildMediaSourceForUrl(
+            String streamUrl,
+            DefaultHttpDataSource.Factory httpFactory
+    ) {
+        try {
+            String lower = streamUrl.toLowerCase(Locale.US);
+            MediaItem mediaItem = buildMediaItemForUrl(streamUrl);
+            if (lower.contains(".m3u8")) {
+                return new HlsMediaSource.Factory(httpFactory).createMediaSource(mediaItem);
+            }
+            if (lower.contains(".mpd")) {
+                return new DashMediaSource.Factory(httpFactory).createMediaSource(mediaItem);
+            }
+            if (lower.startsWith("rtsp://")) {
+                return new RtspMediaSource.Factory().createMediaSource(mediaItem);
+            }
+            // Default: progressive dengan TS extractor aktif -> kompatibel Xtream/MPEG-TS mentah.
+            return buildProgressiveMpegTsSource(streamUrl, httpFactory);
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    private MediaSource buildProgressiveMpegTsSource(
+            String streamUrl,
+            DefaultHttpDataSource.Factory httpFactory
+    ) {
+        DefaultExtractorsFactory extractorsFactory = new DefaultExtractorsFactory()
+                .setConstantBitrateSeekingEnabled(true)
+                .setTsExtractorFlags(
+                        DefaultTsPayloadReaderFactory.FLAG_ALLOW_NON_IDR_KEYFRAMES
+                                | DefaultTsPayloadReaderFactory.FLAG_DETECT_ACCESS_UNITS
+                )
+                .setTsExtractorMode(TsExtractor.MODE_SINGLE_PMT);
+        MediaItem mediaItem = new MediaItem.Builder()
+                .setUri(Uri.parse(streamUrl))
+                .setMimeType(MimeTypes.VIDEO_MP2T)
+                .build();
+        return new ProgressiveMediaSource.Factory(httpFactory, extractorsFactory)
+                .createMediaSource(mediaItem);
+    }
+
+    private void retryAsProgressiveMpegTs() {
+        if (nativePlayer == null || nativePlayerStreamUrl == null) {
+            return;
+        }
+        try {
+            DefaultHttpDataSource.Factory httpFactory = buildHttpDataSourceFactory(
+                    nativePlayerUserAgent != null ? nativePlayerUserAgent : "YoyongMasambaTV/" + BuildConfig.VERSION_NAME,
+                    nativePlayerHeaders
+            );
+            MediaSource fallback = buildProgressiveMpegTsSource(nativePlayerStreamUrl, httpFactory);
+            nativePlayer.setMediaSource(fallback);
+            nativePlayer.prepare();
+            nativePlayer.play();
+        } catch (Exception e) {
+            Toast.makeText(this, "Retry MPEG-TS gagal: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -298,6 +434,10 @@ public class MainActivity extends Activity {
             } catch (Exception ignored) {}
             nativePlayerContainer = null;
         }
+        nativePlayerStreamUrl = null;
+        nativePlayerHeaders = null;
+        nativePlayerUserAgent = null;
+        nativePlayerFallbackTried = false;
         if (webView != null) {
             webView.setVisibility(View.VISIBLE);
         }
