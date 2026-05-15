@@ -1,0 +1,5 @@
+* -text
+.tools/downloads/temurin17-jdk.zip filter=lfs diff=lfs merge=lfs -text
+.tools/downloads/android-commandlinetools.zip filter=lfs diff=lfs merge=lfs -text
+.tools/downloads/gradle-8.7-bin.zip filter=lfs diff=lfs merge=lfs -text
+.tools/jdk/jdk-17.0.19+10/lib/modules filter=lfs diff=lfs merge=lfs -text
