@@ -10,8 +10,8 @@ android {
         applicationId "com.iptv.androidplayer"
         minSdk 24
         targetSdk 35
-        versionCode 20
-        versionName "20.0.0"
+        versionCode 23
+        versionName "23.0.0"
 
         buildConfigField "String", "WORKER_BASE_URL",
                 "\"https://yoyong-update-worker.yoyongmasamba.workers.dev\""
@@ -56,4 +56,6 @@ android {
 
 dependencies {
     implementation "androidx.core:core:1.13.1"
+    implementation "androidx.media3:media3-exoplayer:1.4.1"
+    implementation "androidx.media3:media3-ui:1.4.1"
 }

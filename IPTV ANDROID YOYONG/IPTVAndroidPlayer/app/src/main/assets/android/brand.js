@@ -15,6 +15,7 @@
   var WORKER_PLAYLIST_ID = "worker";
   var WORKER_FALLBACK_BASE = "https://yoyong-update-worker.yoyongmasamba.workers.dev";
   var MAX_VISIBLE_CHANNELS = 120;
+  var MIN_WORKER_CHANNELS = 20;
   var SEARCH_RENDER_DELAY = 180;
   var searchRenderTimer = 0;
 
@@ -47,6 +48,7 @@
       lockAdult: true,
       lockApp: false
     },
+    nativeFallbackUrl: "",
     aboutApkStatus: null,
     aboutM3uStatus: null,
     parentalUnlocked: false,
@@ -613,15 +615,71 @@
     if (!window.AndroidBridge || !window.AndroidBridge.setRequestHeaders) {
       return;
     }
+    var headers = channelHeaderList(channel);
+    try {
+      window.AndroidBridge.setRequestHeaders(JSON.stringify(headers));
+    } catch (error) {}
+  }
+
+  function channelHeaderList(channel) {
     var headers = [];
     Object.keys(channel.headers || {}).forEach(function (key) {
       if (channel.headers[key]) {
         headers.push({ header: key, value: channel.headers[key] });
       }
     });
+    return headers;
+  }
+
+  function isNativeStreamCandidate(channel) {
+    if (!channel || !channel.url) {
+      return false;
+    }
+    var url = String(channel.url);
+    if (/\.(m3u8|mpd|mp4|m4v|webm)(\?|#|$)/i.test(url)) {
+      return false;
+    }
+    if (/\.(ts)(\?|#|$)/i.test(url) || /\/mpegts(\?|#|$)/i.test(url)) {
+      return true;
+    }
     try {
-      window.AndroidBridge.setRequestHeaders(JSON.stringify(headers));
+      var parsed = new URL(url, location.href);
+      var parts = parsed.pathname.split("/").filter(Boolean);
+      var last = parts[parts.length - 1] || "";
+      return /^https?:$/i.test(parsed.protocol) &&
+        /^\d+$/.test(last.replace(/\.ts$/i, "")) &&
+        (parts.length >= 3 || parsed.port);
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function playNativeFallback(channel, reason) {
+    if (!channel || !channel.url || !window.AndroidBridge || typeof window.AndroidBridge.playNativePlayer !== "function") {
+      return false;
+    }
+    if (!isNativeStreamCandidate(channel)) {
+      return false;
+    }
+    if (state.nativeFallbackUrl === channel.url && reason === "error") {
+      return true;
+    }
+    state.nativeFallbackUrl = channel.url;
+    applyChannelHeaders(channel);
+    try {
+      var result = window.AndroidBridge.playNativePlayer(
+        channel.url,
+        channel.name || "Yoyong Masamba TV",
+        JSON.stringify(channelHeaderList(channel))
+      );
+      if (result === "OK") {
+        setCurrentChannel(channel);
+        closeDashboard();
+        showToast("Xtream/raw stream dibuka dengan native player");
+        return true;
+      }
     } catch (error) {}
+    return false;
   }
 
   function findChannelById(id) {
@@ -688,18 +746,16 @@
   }
 
   function getCurrentChannel() {
-    if (state.currentChannel) {
-      return state.currentChannel;
-    }
     var player = getPlayer();
-    if (!player || !player.getPlaylistItem) {
-      return null;
+    if (player && player.getPlaylistItem) {
+      try {
+        var fromPlayer = makeChannelFromPlayerItem(player.getPlaylistItem());
+        if (fromPlayer) {
+          return fromPlayer;
+        }
+      } catch (error) {}
     }
-    try {
-      return makeChannelFromPlayerItem(player.getPlaylistItem());
-    } catch (error) {
-      return null;
-    }
+    return state.currentChannel || null;
   }
 
   function isAdultChannel(channel) {
@@ -800,6 +856,10 @@
       return;
     }
     ensureUnlocked(channel, function () {
+      if (playNativeFallback(channel, "direct")) {
+        return;
+      }
+      state.nativeFallbackUrl = "";
       applyChannelHeaders(channel);
       var player = getPlayer();
       if (!player || !player.load) {
@@ -1244,8 +1304,8 @@
 
   function installWorkerPlaylist(playlistText, meta) {
     var parsed = parseM3u(playlistText);
-    if (!parsed.channels.length) {
-      throw new Error("Playlist kosong");
+    if (parsed.channels.length < MIN_WORKER_CHANNELS) {
+      throw new Error("Playlist terlalu sedikit: " + parsed.channels.length + " channel");
     }
 
     var playlistUrl = workerUrl("/api/playlist.m3u");
@@ -1303,9 +1363,10 @@
         setAboutStatus("m3u", "M3U berhasil diupdate dan dipasang", "ok");
         showToast("M3U berhasil diupdate");
       });
-    }).catch(function () {
-      setAboutStatus("m3u", "Gagal mengecek update M3U", "error");
-      showToast("Gagal mengecek update M3U");
+    }).catch(function (error) {
+      var detail = error && error.message ? error.message : "Gagal mengecek update M3U";
+      setAboutStatus("m3u", detail, "error");
+      showToast(detail);
     }).then(function () {
       setButtonBusy(button, false);
     });
@@ -1649,6 +1710,12 @@
             setCurrentChannel(channel);
           }
         });
+        player.on("error", function () {
+          var channel = getCurrentChannel();
+          if (playNativeFallback(channel, "error")) {
+            return;
+          }
+        });
       } catch (error) {}
     }, 250);
   }
@@ -1670,11 +1737,30 @@
     }
   }
 
-  function closeSettingsOverlay() {
+  function markDashboardReturn(tab) {
+    try {
+      sessionStorage.setItem("ym_return_dashboard_tab", tab || "live");
+    } catch (error) {}
+  }
+
+  function consumeDashboardReturn() {
+    try {
+      var tab = sessionStorage.getItem("ym_return_dashboard_tab") || "";
+      if (tab) {
+        sessionStorage.removeItem("ym_return_dashboard_tab");
+      }
+      return tab;
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function closeSettingsOverlay(tab) {
     var overlay = document.querySelector(".settings");
     if (overlay && overlay.parentNode) {
       overlay.parentNode.removeChild(overlay);
     }
+    openDashboard(tab || "live");
   }
 
   function removeSettingsUpdateUi(doc) {
@@ -1728,7 +1814,9 @@
       button.type = "button";
       button.setAttribute("aria-label", "Tutup pengaturan");
       button.textContent = "X";
-      button.addEventListener("click", closeSettingsOverlay);
+      button.addEventListener("click", function () {
+        closeSettingsOverlay("live");
+      });
       doc.body.appendChild(button);
     }
     if (!doc.defaultView || doc.defaultView.__ymSettingsUpdateCleaner) {
@@ -1757,7 +1845,9 @@
       fallback.setAttribute("aria-label", "Tutup pengaturan");
       fallback.textContent = "X";
       fallback.style.cssText = "position:absolute;top:10px;right:12px;z-index:2147483647;width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(16,18,28,.9);color:#fff;font:800 22px/1 Arial,Helvetica,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.35);cursor:pointer";
-      fallback.addEventListener("click", closeSettingsOverlay);
+      fallback.addEventListener("click", function () {
+        closeSettingsOverlay("live");
+      });
       overlay.appendChild(fallback);
     }
     var iframe = overlay.querySelector("iframe");
@@ -1798,7 +1888,7 @@
     }
     var data = event.data || {};
     if (data.type === "settings-close") {
-      closeSettingsOverlay();
+      closeSettingsOverlay(data.tab || "live");
     }
   }
 
@@ -1819,6 +1909,7 @@
 
     attachToolbar();
     buildDashboard();
+    var returnTab = consumeDashboardReturn();
     document.addEventListener("click", handleClick);
     document.addEventListener("input", handleInput);
     document.addEventListener("keydown", handleKeyboard);
@@ -1832,6 +1923,9 @@
     loadPlaylist();
     waitForPlayer();
     watchSettingsOverlay();
+    if (returnTab) {
+      openDashboard(returnTab);
+    }
 
     if (state.settings.lockApp && localStorage.getItem(PIN_HASH_KEY)) {
       showPinModal(true, function () {

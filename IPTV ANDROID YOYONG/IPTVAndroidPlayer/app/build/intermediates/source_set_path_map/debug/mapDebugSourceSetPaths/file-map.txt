@@ -1,13 +1,19 @@
-com.iptv.androidplayer.app-core-runtime-2.2.0-0 C:\Users\user\.gradle\caches\transforms-4\23d6e0330dafe80760beab0243f3f05f\transformed\core-runtime-2.2.0\res
-com.iptv.androidplayer.app-annotation-experimental-1.4.0-1 C:\Users\user\.gradle\caches\transforms-4\5b2dad8d2c47b48d986e7b33928dd2ea\transformed\annotation-experimental-1.4.0\res
-com.iptv.androidplayer.app-core-1.13.1-2 C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\res
-com.iptv.androidplayer.app-startup-runtime-1.1.1-3 C:\Users\user\.gradle\caches\transforms-4\95a6aa26119a33d7f9724767e924e53c\transformed\startup-runtime-1.1.1\res
-com.iptv.androidplayer.app-profileinstaller-1.3.0-4 C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\res
-com.iptv.androidplayer.app-lifecycle-runtime-2.6.2-5 C:\Users\user\.gradle\caches\transforms-4\ed25dd9e97d07e82e38d40c41dc2c2dc\transformed\lifecycle-runtime-2.6.2\res
-com.iptv.androidplayer.app-pngs-6 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\build\generated\res\pngs\debug
-com.iptv.androidplayer.app-resValues-7 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\build\generated\res\resValues\debug
-com.iptv.androidplayer.app-packageDebugResources-8 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.iptv.androidplayer.app-packageDebugResources-9 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.iptv.androidplayer.app-debug-10 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.iptv.androidplayer.app-debug-11 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\debug\res
-com.iptv.androidplayer.app-main-12 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\res
+com.iptv.androidplayer.app-media3-exoplayer-1.4.1-0 C:\Users\user\.gradle\caches\transforms-4\16f18429e855b1f4c91725b361200965\transformed\media3-exoplayer-1.4.1\res
+com.iptv.androidplayer.app-media3-ui-1.4.1-1 C:\Users\user\.gradle\caches\transforms-4\204365e58f1a20c47d0ace015c1ef1fd\transformed\media3-ui-1.4.1\res
+com.iptv.androidplayer.app-core-runtime-2.2.0-2 C:\Users\user\.gradle\caches\transforms-4\23d6e0330dafe80760beab0243f3f05f\transformed\core-runtime-2.2.0\res
+com.iptv.androidplayer.app-media-1.7.0-3 C:\Users\user\.gradle\caches\transforms-4\5294039ef8b06d6342b7735a4be63c6d\transformed\media-1.7.0\res
+com.iptv.androidplayer.app-annotation-experimental-1.4.0-4 C:\Users\user\.gradle\caches\transforms-4\5b2dad8d2c47b48d986e7b33928dd2ea\transformed\annotation-experimental-1.4.0\res
+com.iptv.androidplayer.app-core-1.13.1-5 C:\Users\user\.gradle\caches\transforms-4\623dd0e109bfdfc1fe2b247ffb40cda1\transformed\core-1.13.1\res
+com.iptv.androidplayer.app-customview-poolingcontainer-1.0.0-6 C:\Users\user\.gradle\caches\transforms-4\79871300dd163d6099e3b34e22db2a95\transformed\customview-poolingcontainer-1.0.0\res
+com.iptv.androidplayer.app-startup-runtime-1.1.1-7 C:\Users\user\.gradle\caches\transforms-4\95a6aa26119a33d7f9724767e924e53c\transformed\startup-runtime-1.1.1\res
+com.iptv.androidplayer.app-core-ktx-1.13.1-8 C:\Users\user\.gradle\caches\transforms-4\9891041f140a3ee5184fa26bd5ed81c4\transformed\core-ktx-1.13.1\res
+com.iptv.androidplayer.app-profileinstaller-1.3.0-9 C:\Users\user\.gradle\caches\transforms-4\b040d7fe32912aa38779c7c64d95457d\transformed\profileinstaller-1.3.0\res
+com.iptv.androidplayer.app-recyclerview-1.3.0-10 C:\Users\user\.gradle\caches\transforms-4\caebe7d32eec6eac356be33e98a408c7\transformed\recyclerview-1.3.0\res
+com.iptv.androidplayer.app-lifecycle-runtime-2.6.2-11 C:\Users\user\.gradle\caches\transforms-4\ed25dd9e97d07e82e38d40c41dc2c2dc\transformed\lifecycle-runtime-2.6.2\res
+com.iptv.androidplayer.app-pngs-12 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\build\generated\res\pngs\debug
+com.iptv.androidplayer.app-resValues-13 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\build\generated\res\resValues\debug
+com.iptv.androidplayer.app-packageDebugResources-14 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.iptv.androidplayer.app-packageDebugResources-15 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.iptv.androidplayer.app-debug-16 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.iptv.androidplayer.app-debug-17 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\debug\res
+com.iptv.androidplayer.app-main-18 D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\res

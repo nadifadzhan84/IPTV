@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.iptv.androidplayer.app-mergeDebugResources-8:/values-or/values-or.xml",
+            "outputFile": "com.iptv.androidplayer.app-mergeDebugResources-14:/values-or/values-or.xml",
             "map": [
                 {
                     "source": "C:\\Users\\user\\.gradle\\caches\\transforms-4\\623dd0e109bfdfc1fe2b247ffb40cda1\\transformed\\core-1.13.1\\res\\values-or\\values-or.xml",

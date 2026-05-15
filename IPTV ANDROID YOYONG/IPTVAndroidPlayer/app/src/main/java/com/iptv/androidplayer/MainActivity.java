@@ -19,6 +19,15 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import androidx.core.content.FileProvider;
+import androidx.media3.common.MediaItem;
+import androidx.media3.common.PlaybackException;
+import androidx.media3.common.Player;
+import androidx.media3.common.util.UnstableApi;
+import androidx.media3.datasource.DefaultHttpDataSource;
+import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory;
+import androidx.media3.ui.PlayerView;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -32,6 +41,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
@@ -52,16 +62,38 @@ import java.util.Map;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+@UnstableApi
 public class MainActivity extends Activity {
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private static final String ASSET_ORIGIN = "https://" + ASSET_HOST + "/";
     private static final String START_URL =
             ASSET_ORIGIN + "iptv/player.html#" + ASSET_ORIGIN + "IPTV%20INDONESIA.m3u";
+    private static final String RETURN_DASHBOARD_SCRIPT =
+            "try{sessionStorage.setItem('ym_return_dashboard_tab','live')}catch(e){}";
+    private static final String SETTINGS_CLOSE_FIX_SCRIPT =
+            "(function(){"
+                    + "if(window.__ymCloseFix)return;window.__ymCloseFix=true;"
+                    + "var playerUrl='/iptv/player.html#https://appassets.androidplatform.net/IPTV%20INDONESIA.m3u';"
+                    + "function mark(){try{sessionStorage.setItem('ym_return_dashboard_tab','live')}catch(e){}}"
+                    + "function go(){mark();location.href=playerUrl}"
+                    + "function close(ev){if(ev){ev.preventDefault();ev.stopPropagation();}"
+                    + "mark();try{if(parent&&parent!==window){parent.postMessage({type:'settings-close',tab:'live'},location.origin);return}}catch(e){}go()}"
+                    + "function addOptionsButton(){if(location.pathname.indexOf('/pages/options.html')<0||document.getElementById('ym-options-close'))return;"
+                    + "var b=document.createElement('button');b.id='ym-options-close';b.type='button';b.textContent='X';b.setAttribute('aria-label','Tutup menu');"
+                    + "b.style.cssText='position:fixed;top:10px;right:12px;z-index:2147483647;width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.32);background:rgba(16,18,28,.92);color:#fff;font:800 24px/1 Arial,Helvetica,sans-serif;box-shadow:0 8px 22px rgba(0,0,0,.38);cursor:pointer';"
+                    + "document.body.appendChild(b)}"
+                    + "addOptionsButton();"
+                    + "document.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('#ym-settings-close,#ym-options-close,.ym-settings-android-close,.ym-settings-overlay-close');if(t)close(ev)},true);"
+                    + "document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close(ev)},true);"
+                    + "})();";
 
     private FrameLayout root;
     private WebView webView;
     private View customView;
     private WebChromeClient.CustomViewCallback customViewCallback;
+    private FrameLayout nativePlayerContainer;
+    private PlayerView nativePlayerView;
+    private ExoPlayer nativePlayer;
     private final Map<String, String> injectedRequestHeaders = Collections.synchronizedMap(new HashMap<>());
     private long currentDownloadId = -1;
     private BroadcastReceiver downloadReceiver;
@@ -109,6 +141,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        if (nativePlayer != null) {
+            nativePlayer.pause();
+        }
         webView.onPause();
         webView.pauseTimers();
         super.onPause();
@@ -116,6 +151,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        releaseNativePlayer();
         if (downloadReceiver != null) {
             try { unregisterReceiver(downloadReceiver); } catch (Exception ignored) {}
             downloadReceiver = null;
@@ -144,8 +180,16 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        if (nativePlayerContainer != null) {
+            releaseNativePlayer();
+            return;
+        }
         if (customView != null) {
             hideCustomView();
+            return;
+        }
+        if (webView != null && isExtensionUtilityPage(webView.getUrl())) {
+            returnToDashboard();
             return;
         }
         if (webView.canGoBack()) {
@@ -153,6 +197,140 @@ public class MainActivity extends Activity {
             return;
         }
         super.onBackPressed();
+    }
+
+    private String playNativePlayer(String url, String title, String headersJson) {
+        String streamUrl = url == null ? "" : url.trim();
+        if (streamUrl.isEmpty()) {
+            return "EMPTY_URL";
+        }
+        Map<String, String> headers = parseRequestHeaders(headersJson);
+        runOnUiThread(() -> startNativePlayer(streamUrl, title, headers));
+        return "OK";
+    }
+
+    private void startNativePlayer(String streamUrl, String title, Map<String, String> headers) {
+        try {
+            if (customView != null) {
+                hideCustomView();
+            }
+            releaseNativePlayer();
+
+            FrameLayout container = new FrameLayout(this);
+            container.setBackgroundColor(Color.BLACK);
+
+            PlayerView playerView = new PlayerView(this);
+            playerView.setUseController(true);
+            container.addView(playerView, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+            ));
+
+            Button close = new Button(this);
+            close.setText("X");
+            close.setTextColor(Color.WHITE);
+            close.setTextSize(22);
+            close.setBackgroundColor(Color.argb(205, 16, 18, 28));
+            FrameLayout.LayoutParams closeParams = new FrameLayout.LayoutParams(dp(56), dp(56));
+            closeParams.gravity = Gravity.TOP | Gravity.END;
+            closeParams.setMargins(0, dp(10), dp(12), 0);
+            container.addView(close, closeParams);
+            close.setOnClickListener(v -> releaseNativePlayer());
+
+            root.addView(container, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+            ));
+            webView.setVisibility(View.GONE);
+
+            Map<String, String> requestHeaders = new HashMap<>(headers);
+            String userAgent = removeHeaderIgnoreCase(requestHeaders, "User-Agent");
+            if (userAgent == null || userAgent.trim().isEmpty()) {
+                userAgent = "YoyongMasambaTV/" + BuildConfig.VERSION_NAME;
+            }
+
+            DefaultHttpDataSource.Factory httpFactory = new DefaultHttpDataSource.Factory()
+                    .setAllowCrossProtocolRedirects(true)
+                    .setConnectTimeoutMs(10000)
+                    .setReadTimeoutMs(30000)
+                    .setUserAgent(userAgent);
+            if (!requestHeaders.isEmpty()) {
+                httpFactory.setDefaultRequestProperties(requestHeaders);
+            }
+
+            ExoPlayer player = new ExoPlayer.Builder(this)
+                    .setMediaSourceFactory(new DefaultMediaSourceFactory(httpFactory))
+                    .build();
+            playerView.setPlayer(player);
+            player.addListener(new Player.Listener() {
+                @Override
+                public void onPlayerError(PlaybackException error) {
+                    Toast.makeText(MainActivity.this, "Native player gagal: " + error.getErrorCodeName(), Toast.LENGTH_LONG).show();
+                }
+            });
+            player.setMediaItem(MediaItem.fromUri(Uri.parse(streamUrl)));
+            player.prepare();
+            player.play();
+
+            nativePlayerContainer = container;
+            nativePlayerView = playerView;
+            nativePlayer = player;
+            enterImmersiveMode();
+            Toast.makeText(this, "Memutar via native player", Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            releaseNativePlayer();
+            Toast.makeText(this, "Gagal membuka native player: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void releaseNativePlayer() {
+        if (nativePlayer != null) {
+            nativePlayer.release();
+            nativePlayer = null;
+        }
+        if (nativePlayerView != null) {
+            nativePlayerView.setPlayer(null);
+            nativePlayerView = null;
+        }
+        if (nativePlayerContainer != null) {
+            try {
+                root.removeView(nativePlayerContainer);
+            } catch (Exception ignored) {}
+            nativePlayerContainer = null;
+        }
+        if (webView != null) {
+            webView.setVisibility(View.VISIBLE);
+        }
+        enterImmersiveMode();
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private String removeHeaderIgnoreCase(Map<String, String> headers, String key) {
+        String found = null;
+        for (String name : headers.keySet()) {
+            if (name != null && name.equalsIgnoreCase(key)) {
+                found = name;
+                break;
+            }
+        }
+        return found == null ? null : headers.remove(found);
+    }
+
+    private boolean isExtensionUtilityPage(String url) {
+        if (url == null) return false;
+        return url.contains("/pages/settings.html")
+                || url.contains("/pages/options.html")
+                || url.contains("/pages/changelog.html")
+                || url.contains("/pages/clearkey.html");
+    }
+
+    private void returnToDashboard() {
+        if (webView == null) return;
+        webView.evaluateJavascript(RETURN_DASHBOARD_SCRIPT, null);
+        webView.loadUrl(START_URL);
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -346,6 +524,45 @@ public class MainActivity extends Activity {
                 || lower.equals("connection")
                 || lower.equals("content-length")
                 || lower.equals("accept-encoding");
+    }
+
+    private Map<String, String> parseRequestHeaders(String json) {
+        Map<String, String> parsed = new HashMap<>();
+        if (json == null || json.trim().isEmpty()) {
+            return parsed;
+        }
+        try {
+            Object root = json.trim().startsWith("[") ? new JSONArray(json) : new JSONObject(json);
+            if (root instanceof JSONArray) {
+                JSONArray headers = (JSONArray) root;
+                for (int i = 0; i < headers.length(); i++) {
+                    JSONObject item = headers.optJSONObject(i);
+                    if (item == null) {
+                        continue;
+                    }
+                    String name = item.optString("header", "");
+                    String value = item.optString("value", "");
+                    if (!name.isEmpty() && !value.isEmpty() && !shouldSkipRequestHeader(name)) {
+                        parsed.put(name, value);
+                    }
+                }
+            } else {
+                JSONObject headers = (JSONObject) root;
+                JSONArray names = headers.names();
+                if (names != null) {
+                    for (int i = 0; i < names.length(); i++) {
+                        String name = names.optString(i, "");
+                        String value = headers.optString(name, "");
+                        if (!name.isEmpty() && !value.isEmpty() && !shouldSkipRequestHeader(name)) {
+                            parsed.put(name, value);
+                        }
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+            parsed.clear();
+        }
+        return parsed;
     }
 
     private String trimLeadingSlash(String path) {
@@ -640,6 +857,14 @@ public class MainActivity extends Activity {
             }
             return null;
         }
+
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            super.onPageFinished(view, url);
+            if (isExtensionUtilityPage(url)) {
+                view.evaluateJavascript(SETTINGS_CLOSE_FIX_SCRIPT, null);
+            }
+        }
     }
 
     private boolean isDirectImage(Uri uri) {
@@ -693,6 +918,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public String playNativePlayer(String url, String title, String headersJson) {
+            return MainActivity.this.playNativePlayer(url, title, headersJson);
+        }
+
+        @JavascriptInterface
         public void openExternalUrl(String url) {
             MainActivity.this.openExternalUrl(url);
         }
@@ -719,39 +949,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void setRequestHeaders(String json) {
-            Map<String, String> parsed = new HashMap<>();
-            try {
-                Object root = json.trim().startsWith("[") ? new JSONArray(json) : new JSONObject(json);
-                if (root instanceof JSONArray) {
-                    JSONArray headers = (JSONArray) root;
-                    for (int i = 0; i < headers.length(); i++) {
-                        JSONObject item = headers.optJSONObject(i);
-                        if (item == null) {
-                            continue;
-                        }
-                        String name = item.optString("header", "");
-                        String value = item.optString("value", "");
-                        if (!name.isEmpty() && !value.isEmpty()) {
-                            parsed.put(name, value);
-                        }
-                    }
-                } else {
-                    JSONObject headers = (JSONObject) root;
-                    JSONArray names = headers.names();
-                    if (names != null) {
-                        for (int i = 0; i < names.length(); i++) {
-                            String name = names.optString(i, "");
-                            String value = headers.optString(name, "");
-                            if (!name.isEmpty() && !value.isEmpty()) {
-                                parsed.put(name, value);
-                            }
-                        }
-                    }
-                }
-            } catch (Exception ignored) {
-                parsed.clear();
-            }
-
+            Map<String, String> parsed = parseRequestHeaders(json);
             synchronized (injectedRequestHeaders) {
                 injectedRequestHeaders.clear();
                 injectedRequestHeaders.putAll(parsed);

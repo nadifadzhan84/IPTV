@@ -1,1 +1,86 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Yoyong Masamba TV</title><meta name="viewport" content="width=device-width,initial-scale=1"><link type="text/css" rel="stylesheet" href="player.min.css" media="all"><link type="text/css" rel="stylesheet" href="/android/brand.css" media="all"><link rel="icon" type="image/png" href="/play-on.png"></head><body><div id="player"></div><script src="/android/messages.js"></script><script src="/android/chrome-shim.js"></script><script src="/android/brand.js"></script><script src="/js/jwplayer.js"></script><script src="player.min.js"></script><script src="/js/subtitle.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Yoyong Masamba TV</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link type="text/css" rel="stylesheet" href="player.min.css" media="all">
+  <link type="text/css" rel="stylesheet" href="/android/brand.css" media="all">
+  <link rel="icon" type="image/png" href="/play-on.png">
+</head>
+<body>
+  <div id="player"></div>
+  <script src="/android/messages.js"></script>
+  <script src="/android/chrome-shim.js"></script>
+  <script src="/android/brand.js"></script>
+  <script src="/js/jwplayer.js"></script>
+  <script src="player.min.js"></script>
+  <script>
+    (function () {
+      var previewFallback = "/android/logo-tv-yoyong-masamab.png";
+      var legacyPreviewMarkers = ["/iptv/tv-icon.jpg", "tv-icon.jpg"];
+
+      function shouldUseFallback(backgroundImage) {
+        if (!backgroundImage) {
+          return true;
+        }
+        return legacyPreviewMarkers.some(function (marker) {
+          return backgroundImage.indexOf(marker) !== -1;
+        });
+      }
+
+      function applyFallback(preview) {
+        if (!preview) {
+          return;
+        }
+        var backgroundImage = preview.style.backgroundImage || "";
+        if (!shouldUseFallback(backgroundImage)) {
+          return;
+        }
+        preview.style.backgroundImage = "url('" + previewFallback + "')";
+        preview.style.backgroundSize = "contain";
+        preview.style.backgroundRepeat = "no-repeat";
+        preview.style.backgroundPosition = "center center";
+      }
+
+      function watchPreview(preview) {
+        applyFallback(preview);
+        var previewObserver = new MutationObserver(function () {
+          applyFallback(preview);
+        });
+        previewObserver.observe(preview, {
+          attributes: true,
+          attributeFilter: ["style", "class"]
+        });
+      }
+
+      function initPreviewOverride() {
+        var preview = document.querySelector(".jw-preview");
+        if (preview) {
+          watchPreview(preview);
+          return;
+        }
+        var rootObserver = new MutationObserver(function () {
+          var createdPreview = document.querySelector(".jw-preview");
+          if (!createdPreview) {
+            return;
+          }
+          rootObserver.disconnect();
+          watchPreview(createdPreview);
+        });
+        rootObserver.observe(document.documentElement, {
+          childList: true,
+          subtree: true
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initPreviewOverride, { once: true });
+      } else {
+        initPreviewOverride();
+      }
+    })();
+  </script>
+  <script src="/js/subtitle.js"></script>
+</body>
+</html>
