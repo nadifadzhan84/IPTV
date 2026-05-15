@@ -1,0 +1,183 @@
+https://raw.githubusercontent.com/nadifadzhan84/nadif-playlist/main/playlist.m3u
+
+
+PANDUAN UPDATE FILE M3U
+YOYONG MASAMBA TV
+
+File ini dipakai kalau suatu waktu ada link streaming channel yang mati
+dan ingin diganti dengan link baru.
+
+
+1. FILE YANG DIEDIT UNTUK GANTI LINK CHANNEL
+
+File yang harus diedit adalah:
+
+app\src\main\assets\IPTV INDONESIA.m3u
+
+Letak file itu ada di dalam folder project Android.
+Nama folder project Android saat ini biasanya: IPTVAndroidPlayer
+
+Contoh lokasi lengkap saat ini:
+
+G:\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\src\main\assets\IPTV INDONESIA.m3u
+
+
+2. CARA MENGGANTI LINK STREAMING YANG MATI
+
+Di dalam file M3U, format channel biasanya seperti ini:
+
+#EXTINF:-1 tvg-logo="..." group-title="Indonesia",NAMA CHANNEL
+https://link-lama-yang-mati.m3u8
+
+Yang perlu diganti hanya baris link streaming-nya saja.
+Jangan hapus baris #EXTINF kalau tidak perlu.
+
+Contoh sebelum diganti:
+
+#EXTINF:-1 tvg-logo="..." group-title="Indonesia",TRANS7
+https://link-lama-trans7.m3u8
+
+Contoh setelah diganti:
+
+#EXTINF:-1 tvg-logo="..." group-title="Indonesia",TRANS7
+https://link-baru-trans7.m3u8
+
+Setelah selesai, simpan file M3U.
+
+
+3. KALAU NAMA FOLDER UTAMA DIUBAH ATAU DIPINDAH
+
+Contoh folder utama saat ini:
+
+G:\IPTV\IPTV ANDROID YOYONG
+
+Kalau folder utama ini diganti nama, dipindah ke folder lain, atau pindah
+drive, Anda TIDAK perlu edit file aplikasi apa pun.
+
+Yang penting:
+
+- File build-debug.ps1 tetap berada di folder utama
+- Folder project Android tetap berada di dalam folder utama
+- File M3U tetap berada di dalam folder project pada jalur:
+  app\src\main\assets\IPTV INDONESIA.m3u
+
+Jadi kalau hanya folder utama yang berubah nama atau alamat, tidak ada file
+yang wajib diedit.
+
+
+4. FITUR BARU: PAKAI M3U ONLINE TANPA BUILD ULANG
+
+Versi terbaru aplikasi sudah punya tombol M3U di kanan atas.
+
+Fungsinya untuk memasukkan URL playlist M3U online langsung dari HP.
+URL itu akan disimpan di HP.
+
+Cara pakai:
+
+1. Upload file M3U ke internet, misalnya GitHub raw link
+2. Buka aplikasi Yoyong Masamba TV di HP
+3. Tekan tombol M3U di kanan atas
+4. Tempel URL M3U online
+5. Tekan PAKAI
+
+Setelah itu aplikasi akan membaca playlist dari URL online tersebut.
+Kalau nanti ada link channel mati, cukup edit file M3U online.
+Tidak perlu build ulang APK.
+
+Kalau mau kembali memakai playlist bawaan APK:
+
+1. Tekan tombol M3U
+2. Tekan LOKAL
+
+
+5. KALAU NAMA FOLDER PROJECT ANDROID DIUBAH
+
+Contoh nama folder project Android saat ini:
+
+IPTVAndroidPlayer
+
+Sekarang script build utama sudah saya perbaiki agar mencari folder project
+secara otomatis.
+
+Artinya:
+
+- Kalau nama folder utama berubah, tidak perlu edit file apa pun
+- Kalau nama folder project Android berubah, biasanya juga tidak perlu edit
+  file apa pun, selama di dalam folder itu masih ada file build-debug.ps1
+  dan folder app
+
+Kalau suatu saat struktur folder diacak total dan script build gagal, file
+yang biasanya perlu dicek dulu adalah:
+
+build-debug.ps1
+
+File ini berada di folder utama.
+
+
+6. FILE MANA YANG DIEDIT TERGANTUNG KEBUTUHAN
+
+Kalau pakai playlist bawaan APK dan mau ganti link channel:
+
+IPTV INDONESIA.m3u
+
+Setelah itu harus build ulang APK.
+
+Kalau pakai fitur M3U online:
+
+Edit file M3U online, misalnya di GitHub.
+
+Setelah itu tidak perlu build ulang APK.
+
+Kalau mau ganti cara build atau memperbaiki alamat folder build:
+
+build-debug.ps1 di folder utama
+
+Kalau mau ubah nama aplikasi, ikon, atau kode program:
+
+Itu file lain, bukan file M3U.
+
+
+7. CARA BUILD ULANG APK YANG PALING MUDAH
+
+Buka PowerShell di folder utama tempat file build-debug.ps1 berada.
+
+Lalu jalankan:
+
+powershell -ExecutionPolicy Bypass -File .\build-debug.ps1
+
+Script ini otomatis:
+
+- mencari folder project Android
+- menjalankan proses build
+- menyalin APK hasil build ke folder utama
+
+
+8. FILE APK HASIL UPDATE
+
+Nama APK hasil build:
+
+Yoyong Masamba TV.apk
+
+File APK itu akan muncul di folder utama, yaitu folder yang sama dengan
+file build-debug.ps1
+
+
+9. RINGKASAN PALING PENTING
+
+Kalau mau update channel paling mudah:
+
+Pakai tombol M3U di aplikasi dan isi URL M3U online
+
+Kalau mau ganti link channel di playlist bawaan APK:
+
+Edit file IPTV INDONESIA.m3u
+
+Lalu build ulang APK
+
+Kalau hanya folder utama berubah nama atau lokasi:
+
+Tidak perlu edit file apa pun
+
+Kalau build bermasalah karena struktur folder berubah:
+
+Cek file build-debug.ps1 di folder utama

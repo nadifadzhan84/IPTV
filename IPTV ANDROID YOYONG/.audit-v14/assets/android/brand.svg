@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0" stop-color="#11143b"/>
+      <stop offset="1" stop-color="#02040d"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#00eaff"/>
+      <stop offset="0.55" stop-color="#9b5cff"/>
+      <stop offset="1" stop-color="#ffb066"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="720" height="720" fill="url(#bg)"/>
+  <circle cx="360" cy="360" r="248" fill="none" stroke="url(#ring)" stroke-width="14" filter="url(#glow)"/>
+  <circle cx="360" cy="360" r="188" fill="none" stroke="#ff5cf4" stroke-width="8" opacity=".85"/>
+  <rect x="248" y="283" width="224" height="142" rx="28" fill="none" stroke="#00eaff" stroke-width="14" filter="url(#glow)"/>
+  <path d="M342 316 L414 356 L342 396 Z" fill="none" stroke="#85fff7" stroke-width="14" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M322 260 Q360 224 398 260" fill="none" stroke="#85fff7" stroke-width="14" stroke-linecap="round"/>
+  <path d="M298 231 Q360 173 422 231" fill="none" stroke="#85fff7" stroke-width="12" stroke-linecap="round" opacity=".75"/>
+  <text x="360" y="158" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="52" fill="#9fffff" filter="url(#glow)">YOYONG MASAMBA</text>
+  <text x="360" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="42" fill="#baffff" filter="url(#glow)">TV STREAMING APP</text>
+</svg>

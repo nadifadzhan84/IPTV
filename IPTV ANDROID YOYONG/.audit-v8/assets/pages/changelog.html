@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Changelog — Yoyong Masamba TV</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" type="text/css" href="changelog.min.css" media="all">
+<link rel="stylesheet" type="text/css" href="/android/brand.css" media="all">
+<link rel="icon" type="image/png" href="/play-on.png">
+</head>
+<body>
+<header class="fixed">
+  <h1><img src="/play-on.png" alt="Logo"> Yoyong Masamba TV — Changelog</h1>
+</header>
+<div class="wrap-content">
+  <article class="changelog full-log">
+    <section class="version">
+      <div class="header">
+        <h3 class="version-num">v6.0.0</h3>
+        <time class="datetime">Update terkini</time>
+      </div>
+      <section>
+        <ul>
+          <li><div class="label -green">New</div><div class="text">Notifier update aplikasi & playlist via Cloudflare R2/Worker.</div></li>
+          <li><div class="label -green">New</div><div class="text">PIN parental + adult content lock (SHA-256, lockApp/lockAdult, cooldown 30 detik).</div></li>
+          <li><div class="label -green">New</div><div class="text">Favorit & Riwayat channel (kapasitas 30 entri).</div></li>
+          <li><div class="label -green">New</div><div class="text">External Player Picker: VLC, MX Player, MX Player Pro.</div></li>
+          <li><div class="label -green">New</div><div class="text">Dashboard Search & Group Filter dengan debounce.</div></li>
+          <li><div class="label -orange">Fixed</div><div class="text">Bypass total halaman Subscribe / Donor / Paywall (DOM scrubber + intercept fetch/XHR).</div></li>
+          <li><div class="label -orange">Fixed</div><div class="text">Default storage chrome.storage.local: lk/ld/lds = true.</div></li>
+          <li><div class="label -orange">Fixed</div><div class="text">Network proxy POST/PUT/PATCH/DELETE ke license/billing endpoint distub.</div></li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="version">
+      <div class="header">
+        <h3 class="version-num">Engine</h3>
+      </div>
+      <section>
+        <ul>
+          <li><div class="text">JWPlayer + Shaka (DASH/MPD), HLS.js (M3U8), HTML5 (MP4/WebM).</div></li>
+          <li><div class="text">Dukungan ClearKey & Widevine (best-effort, tergantung perangkat).</div></li>
+          <li><div class="text">EPG XMLTV dengan dekompresi GZip otomatis.</div></li>
+          <li><div class="text">M3U Parser dengan dukungan #EXTINF, #EXTVLCOPT, #KODIPROP (license_type, license_key, mimetype, stream_headers).</div></li>
+          <li><div class="text">Multi-bahasa (24 locale) mengikuti locale perangkat.</div></li>
+        </ul>
+      </section>
+    </section>
+  </article>
+</div>
+<script src="/android/messages.js"></script>
+<script src="/android/chrome-shim.js"></script>
+<script src="changelog.min.js"></script>
+</body>
+</html>

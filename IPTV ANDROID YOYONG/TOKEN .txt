@@ -1,0 +1,8 @@
+
+CLOUDFLARE_API_TOKEN 
+https://dash.cloudflare.com/profile/api-tokens
+cfut_U66JGZrvcf6dhJ25X3aapF2p7hijAktCu9N3aiKa0958a395
+
+
+ANTV:
+https://tokenized-ottbridge-prod.streamized.net/live/eds/v2/ANTVHD/dash/ANTVHD.mpd?hdnts=acl=/live/eds/v2/ANTVHD/dash/*~client=Ymx1ZXNreQ==~data=hdnts~exp=1778621783928~s=Amg3qQJIy1MlzcLB_M0tACrpskELBE/YGBrK4WO8xU0=~st=1778596583928~type=DiamondUser~hmac=0c7f8f402e08f037e2efda5df601c392c6ef88248475f930f7c7e102ff23ced1

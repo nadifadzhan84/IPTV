@@ -1,0 +1,132 @@
+#playlist .masamba-smart-tools {
+  position: fixed;
+  left: 8px;
+  bottom: 42px;
+  z-index: 100002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 108px;
+  padding: 4px;
+  box-sizing: border-box;
+  border: 1px solid rgba(57, 255, 20, 0.26);
+  border-radius: 8px;
+  background: rgba(5, 8, 10, 0.88);
+  box-shadow: 0 0 18px rgba(57, 255, 20, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+#playlist .masamba-smart-filter,
+#playlist .masamba-fav-toggle {
+  position: relative;
+  border: 1px solid rgba(57, 255, 20, 0.35);
+  background: rgba(5, 8, 10, 0.82);
+  color: rgba(216, 255, 230, 0.84);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+#playlist .masamba-smart-filter {
+  width: 30px;
+  height: 28px;
+  flex: 0 0 30px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#playlist .masamba-smart-filter:hover,
+#playlist .masamba-smart-filter.active,
+#playlist .masamba-fav-toggle:hover,
+#playlist .masamba-fav-toggle.active {
+  color: var(--neon-green, #39ff14);
+  border-color: var(--neon-green, #39ff14);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.35), inset 0 0 10px rgba(57, 255, 20, 0.08);
+}
+
+#playlist .masamba-smart-filter:active,
+#playlist .masamba-fav-toggle:active {
+  transform: scale(0.94);
+}
+
+#playlist .masamba-smart-filter:disabled {
+  opacity: 0.36;
+  cursor: default;
+  box-shadow: none;
+  transform: none;
+}
+
+#playlist .masamba-smart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--neon-pink, #ff2bd6);
+  color: #05080a;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 800;
+  box-shadow: 0 0 8px rgba(255, 43, 214, 0.65);
+}
+
+#playlist .masamba-smart-count:empty {
+  display: none;
+}
+
+#playlist .channel.masamba-smart-hidden,
+#playlist .group.masamba-smart-hidden-group {
+  display: none !important;
+}
+
+#playlist .channel {
+  position: relative;
+}
+
+#playlist .channel .ch-btns .masamba-fav-toggle {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 4;
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+  border-radius: 999px;
+  line-height: 20px;
+  flex: 0 0 auto;
+  background: rgba(5, 8, 10, 0.9);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.42);
+}
+
+#playlist .channel .ch-btns .masamba-fav-toggle .fa-star {
+  width: auto;
+  padding: 0;
+  font-size: 12px;
+}
+
+#playlist .channel.masamba-favorite-channel .logo {
+  box-shadow: inset 0 0 0 1px rgba(57, 255, 20, 0.66), inset 0 0 18px rgba(57, 255, 20, 0.16);
+}
+
+#playlist .channel.masamba-favorite-channel .logo img {
+  filter: saturate(1.16) brightness(1.06);
+}
+
+#playlist .channel .ch-btns {
+  gap: 1px;
+}
+
+#playlist .masamba-smart-empty {
+  color: rgba(216, 255, 230, 0.7);
+  font-size: 12px;
+  line-height: 18px;
+  padding: 8px 10px;
+  text-align: center;
+  border-bottom: 1px solid rgba(57, 255, 20, 0.18);
+  background: rgba(5, 8, 10, 0.74);
+}

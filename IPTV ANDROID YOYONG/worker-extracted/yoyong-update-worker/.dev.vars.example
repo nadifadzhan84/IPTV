@@ -1,0 +1,2 @@
+# Copy ke .dev.vars (jangan di-commit) untuk `wrangler dev` local testing.
+ADMIN_TOKEN=local-dev-token-ganti-ini

@@ -1,0 +1,664 @@
+{
+    "extension_name": {
+        "message": "MPD/M3U8/IPTV/EPG MASAMBA"
+    },
+    "extension_description": {
+        "message": "Pemutar video bawaan untuk video atau live stream format DASH (mpd), HLS (m3u8), dan playlist M3U lengkap dengan dukungan EPG."
+    },
+    "chrome_extension_settings": {
+        "message": "Pengaturan extension Chrome"
+    },
+    "welcome_message": {
+        "message": "Makasih sudah pasang extension-nya!"
+    },
+    "welcome_pin_title": {
+        "message": "Sematkan extension biar gampang buka pengaturan"
+    },
+    "welcome_pin_1": {
+        "message": "Klik ikon puzzle di pojok kanan atas Chrome, lalu pin extension ini"
+    },
+    "welcome_pin_2": {
+        "message": "Setelah disematkan, kamu bisa buka pengaturan extension cuma dengan satu klik di ikonnya"
+    },
+    "welcome_useful_links": {
+        "message": "Link berguna"
+    },
+    "welcome_start_using": {
+        "message": "Mulai pakai extension"
+    },
+    "welcome_autoplay": {
+        "message": "Putar otomatis link media"
+    },
+    "welcome_autoplay_subtext": {
+        "message": "Extension akan otomatis memutar link apa pun yang berakhiran .mpd, .m3u8, atau .m3u di player bawaan."
+    },
+    "settings_extension_title": {
+        "message": "Pengaturan Extension"
+    },
+    "settings_ignore_domains": {
+        "message": "Daftar domain yang dilewati saat autoplay link media"
+    },
+    "settings_ignore_domains_placeholder": {
+        "message": "Tambah domain (mis. github.com)…"
+    },
+    "settings_options_active": {
+        "message": "Putar otomatis link video"
+    },
+    "settings_options_active_title": {
+        "message": "Buka link .mpd, .m3u8, atau .m3u secara otomatis\ndi video player saat diklik"
+    },
+    "settings_options_lowlatency": {
+        "message": "Deteksi stream low-latency"
+    },
+    "settings_options_lowlatency_title": {
+        "message": "Aktifkan deteksi otomatis stream low-latency.\n\nMatikan kalau pemutaran sering tersendat."
+    },
+    "settings_options_smart_buffer": {
+        "message": "Aktifkan SmartBuffer biar pemutaran nggak nyendat"
+    },
+    "settings_options_smart_buffer_title": {
+        "message": "Kalau aktif, kecepatan pemutaran turun sebentar ke 0,9× selama 5 detik tiap kali stream nyendat — buat nambah cadangan buffer dan cegah lag berikutnya."
+    },
+    "settings_options_defaultaudio": {
+        "message": "Bahasa audio default"
+    },
+    "settings_options_defaultaudio_title": {
+        "message": "Bahasa default untuk track audio.\n\nCuma berlaku di video yang track audio-nya sudah diberi label bahasa dengan benar."
+    },
+    "settings_options_epg_enabled": {
+        "message": "Aktifkan parser EPG di IPTV Player by default"
+    },
+    "settings_options_epg_enabled_title": {
+        "message": "Otomatis nyalain parser EPG di IPTV Player. Bisa dimatikan kalau mau lebih ringan atau memang nggak pakai EPG."
+    },
+    "settings_options_epg_keypress": {
+        "message": "Tampilkan EPG hanya saat tombol [X] ditahan"
+    },
+    "settings_options_epg_keypress_title": {
+        "message": "Program EPG cuma muncul selama tombol [X] ditahan.\nKalau opsi ini aktif, hover ke channel cuma menampilkan namanya."
+    },
+    "settings_options_epg_days": {
+        "message": "Jumlah hari jadwal EPG yang ditampilkan"
+    },
+    "settings_options_epg_days_title": {
+        "message": "Hati-hati — makin banyak hari, makin berat di perangkat low-end.\nDefault: 1 hari"
+    },
+    "settings_options_compressor_enabled": {
+        "message": "Aktifkan Audio Gain & Compressor by default"
+    },
+    "settings_options_compressor_enabled_title": {
+        "message": "Audio Gain dan Compressor bantu nyamain volume antar channel sekaligus bikin audio bisa lebih kencang dari aslinya."
+    },
+    "settings_options_ck_get_bypass_title": {
+        "message": "Matikan request GET ke server lisensi ClearKey kalau kamu mau pakai POST aja.\nDefault: Aktif"
+    },
+    "settings_options_ck_get_bypass": {
+        "message": "Matikan request GET ke server ClearKey. POST aja"
+    },
+    "settings_options_ck_cache_title": {
+        "message": "Cache hasil POST ClearKey selama beberapa detik biar request yang sama nggak diulang.\nIsi 0 untuk mematikan"
+    },
+    "settings_options_ck_cache": {
+        "message": "Cache request POST ClearKey (detik)"
+    },
+    "settings_advanced_settings_title": {
+        "message": "Pengaturan Lanjutan"
+    },
+    "settings_players_title": {
+        "message": "Pengaturan Player"
+    },
+    "settings_epg_title": {
+        "message": "Pengaturan EPG"
+    },
+    "settings_drm_title": {
+        "message": "Opsi DRM"
+    },
+    "settings_license_widevine": {
+        "message": "Pakai server Widevine custom"
+    },
+    "settings_license_widevine_title": {
+        "message": "Paksa pakai server lisensi Widevine custom."
+    },
+    "settings_license_widevine_error_line": {
+        "message": "Baris tidak valid: "
+    },
+    "settings_license_widevine_error_regex": {
+        "message": "RegEx tidak valid: "
+    },
+    "settings_license_widevine_error_url": {
+        "message": "URL tidak valid: "
+    },
+    "settings_license_clearkey": {
+        "message": "Pakai daftar ClearKey custom"
+    },
+    "settings_license_clearkey_title": {
+        "message": "Paksa pakai daftar ClearKey custom."
+    },
+    "settings_license_clearkey_error_keyid": {
+        "message": "KeyID tidak valid: "
+    },
+    "settings_license_clearkey_error_key": {
+        "message": "KeyID $key$ punya key yang tidak valid.",
+        "placeholders": {
+            "key": {
+                "content": "$1"
+            }
+        }
+    },
+    "settings_license_clearkey_error_value": {
+        "message": "Key tidak valid: "
+    },
+    "settings_save_button": {
+        "message": "Simpan",
+        "description": "Save button under custom ClearKey and Widevine textareas."
+    },
+    "settings_saved": {
+        "message": "Tersimpan",
+        "description": "Message to be displayed when the custom setting is saved."
+    },
+    "settings_donor_license": {
+        "message": "Donor License Key"
+    },
+    "settings_donor_license_title": {
+        "message": "Masukkan donor license key untuk membuka semua fitur extension"
+    },
+    "settings_donor_license_donate_desc": {
+        "message": "Buat membuka semua fitur extension, kamu bisa dapat donor license key sambil bantu pengembangan extension ini."
+    },
+    "settings_donor_license_donate_link": {
+        "message": "Donasi via",
+        "description": "Part of the message 'Donate on' PayPal or MercadoPago"
+    },
+    "settings_donor_license_donate_desc_extra": {
+        "message": "Kalau ada masalah sama license key, hubungi saya lewat Discord atau Telegram"
+    },
+    "settings_donor_license_placeholder": {
+        "message": "Tempel license key kamu di sini"
+    },
+    "settings_play_button": {
+        "message": "Putar daftar M3U"
+    },
+    "settings_play_title": {
+        "message": "Putar playlist M3U yang di-host sendiri."
+    },
+    "settings_play_local_button": {
+        "message": "Putar daftar M3U lokal"
+    },
+    "settings_play_local_title": {
+        "message": "Putar playlist M3U langsung dari penyimpanan lokal."
+    },
+    "settings_edit_button": {
+        "message": "Edit daftar M3U"
+    },
+    "settings_edit_title": {
+        "message": "Ubah playlist M3U yang di-host sendiri."
+    },
+    "settings_clearkey_button": {
+        "message": "Konverter ClearKey"
+    },
+    "settings_clearkey_title": {
+        "message": "Tool buat konversi format ClearKey dan generate URL media + playlist M3U yang siap dipakai sama extension ini."
+    },
+    "settings_help_button": {
+        "message": "Cara pakai"
+    },
+    "settings_help_title": {
+        "message": "Kalau bingung cara pakai atau setting extension, baca dulu Wiki-nya."
+    },
+    "settings_github_button": {
+        "message": "Buka profil GitHub"
+    },
+    "settings_github_title": {
+        "message": "Buka profil GitHub Nadifadzhan84."
+    },
+    "settings_discord_button": {
+        "message": "Discord"
+    },
+    "settings_discord_title": {
+        "message": "Tombol Discord dihapus dari popup."
+    },
+    "settings_telegram_button": {
+        "message": "Hubungi via Telegram"
+    },
+    "settings_telegram_title": {
+        "message": "Hubungi Telegram @nadifgilangbot."
+    },
+    "settings_review_button": {
+        "message": "Beri rating extension"
+    },
+    "settings_review_title": {
+        "message": "Kalau extension ini berguna, bantu kasih review ya."
+    },
+    "settings_translate_button": {
+        "message": "Bantu Terjemahan"
+    },
+    "settings_translate_title": {
+        "message": "Bantu menerjemahkan extension melalui panduan repo ini."
+    },
+    "settings_changelog_button": {
+        "message": "Riwayat perubahan"
+    },
+    "settings_changelog_title": {
+        "message": "Lihat riwayat perubahan extension — apa aja yang baru ditambah atau diperbaiki."
+    },
+    "settings_settings_button": {
+        "message": "Pengaturan"
+    },
+    "settings_settings_title": {
+        "message": "Buka pengaturan lanjutan extension."
+    },
+    "settings_paypal_title": {
+        "message": "Donasi via PayPal"
+    },
+    "settings_access_filesystem": {
+        "message": "Biar bisa muat playlist file:/// langsung atau drag-and-drop file .m3u,\naktifkan “Allow access to file URLs” di pengaturan extension Chrome"
+    },
+    "settings_access_incognito": {
+        "message": "Biar player atau IPTV player jalan di mode Incognito,\naktifkan “Allow in Incognito” di pengaturan extension Chrome"
+    },
+    "settings_access_donor": {
+        "message": "Status donor"
+    },
+    "settings_export": {
+        "message": "Ekspor Konfigurasi"
+    },
+    "settings_import": {
+        "message": "Impor Konfigurasi"
+    },
+    "settings_import_success": {
+        "message": "Konfigurasi berhasil diimpor!"
+    },
+    "settings_import_error": {
+        "message": "Gagal impor konfigurasi"
+    },
+    "settings_import_error_json": {
+        "message": "File JSON tidak valid"
+    },
+    "settings_import_error_file": {
+        "message": "Belum pilih file"
+    },
+    "converter_title": {
+        "message": "Konverter ClearKey & Generator Link"
+    },
+    "converter_button_reset_all": {
+        "message": "Reset semua input"
+    },
+    "converter_button_clear_input": {
+        "message": "Bersihkan input"
+    },
+    "converter_drm": {
+        "message": "DRM"
+    },
+    "converter_label_drm_clearkey": {
+        "message": "Data ClearKey"
+    },
+    "converter_drm_tooltip_clearkey_1": {
+        "message": "Format yang didukung:"
+    },
+    "converter_drm_tooltip_clearkey_2": {
+        "message": "Bisa juga banyak key sekaligus:"
+    },
+    "converter_drm_tooltip_clearkey_3": {
+        "message": "URL yang mengembalikan salah satu format di atas:"
+    },
+    "converter_drm_tooltip_clearkey_4": {
+        "message": "Kalau URL nggak balikin format yang valid, extension bakal kirim POST ke URL yang sama dengan key id dalam format request EME spec."
+    },
+    "converter_label_drm_widevine": {
+        "message": "URL Widevine"
+    },
+    "converter_label_drm_widevine_cert": {
+        "message": "URL Sertifikat Widevine"
+    },
+    "converter_drm_tooltip_widevine_cert": {
+        "message": "Kadang sertifikat Widevine perlu URL terpisah<br>karena nggak disediakan langsung sama provider-nya."
+    },
+    "converter_header": {
+        "message": "Header"
+    },
+    "converter_button_add_header": {
+        "message": "Tambah header lagi"
+    },
+    "converter_button_remove_header": {
+        "message": "Hapus header"
+    },
+    "converter_label_header_name": {
+        "message": "Nama"
+    },
+    "converter_label_header_value": {
+        "message": "Nilai"
+    },
+    "converter_channelinfo": {
+        "message": "Info Channel"
+    },
+    "converter_label_channel_name": {
+        "message": "Nama Channel"
+    },
+    "converter_placeholder_channel_name": {
+        "message": "Channel 1"
+    },
+    "converter_label_channel_tvg_id": {
+        "message": "EPG TVG ID"
+    },
+    "converter_placeholder_channel_tvg_id": {
+        "message": "Channel1.us"
+    },
+    "converter_label_channel_group": {
+        "message": "Grup Channel"
+    },
+    "converter_placeholder_channel_group": {
+        "message": "Berita"
+    },
+    "converter_label_channel_logo": {
+        "message": "URL Logo Channel"
+    },
+    "converter_label_channel_type": {
+        "message": "Tipe Channel"
+    },
+    "converter_label_channel_url": {
+        "message": "URL Channel"
+    },
+    "converter_result": {
+        "message": "Hasil"
+    },
+    "converter_result_clearkey_hex": {
+        "message": "ClearKey HEX"
+    },
+    "converter_result_clearkey_base": {
+        "message": "ClearKey BASE64"
+    },
+    "converter_result_direct_link": {
+        "message": "Link langsung"
+    },
+    "converter_result_m3u": {
+        "message": "Channel M3U"
+    },
+    "converter_result_button_copy": {
+        "message": "Salin ke clipboard!"
+    },
+    "converter_result_button_open": {
+        "message": "Buka link di tab baru!"
+    },
+    "license_invalid": {
+        "message": "Donor license key tidak valid!"
+    },
+    "license_request_timeout": {
+        "message": "Verifikasi lisensi timeout"
+    },
+    "license_request_failed": {
+        "message": "Verifikasi lisensi gagal"
+    },
+    "license_thank_you": {
+        "message": "Makasih sudah dukung extension ini. Semua fitur sekarang aktif."
+    },
+    "license_unlock_features": {
+        "message": "Buka fitur tambahan dengan jadi donor sekaligus dukung pengembangan extension."
+    },
+    "license_epg": {
+        "message": "Buka multiple EPG dengan donor license key."
+    },
+    "license_channels": {
+        "message": "Buka channel tanpa batas dengan donor license key"
+    },
+    "player_unknown_language": {
+        "message": "Tidak diketahui",
+        "description": "Unknown language for audio or subtitle tracks"
+    },
+    "player_invalid_playlist": {
+        "message": "Playlist tidak valid"
+    },
+    "player_error_no_file_access": {
+        "message": "Buat memuat playlist <span>file:///</span> langsung, kamu perlu nyalain <br><span>Allow access to file URLs</span> di"
+    },
+    "player_open_local_playlists": {
+        "message": "Buka playlist lokal"
+    },
+    "player_drop_local_playlists": {
+        "message": "Atau drop satu/lebih playlist M3U di sini buat dimuat"
+    },
+    "player_paste_playlist": {
+        "message": "Atau tempel URL playlist M3U di sini buat dimuat"
+    },
+    "player_mobile_local_playlists": {
+        "message": "Sebagian browser memperlakukan file .m3u sebagai audio dan kadang minta izin mikrofon. Tolak aja, nggak masalah."
+    },
+    "player_compressor_turn_on": {
+        "message": "Nyalakan Compressor"
+    },
+    "player_compressor_turn_off": {
+        "message": "Matikan Compressor"
+    },
+    "player_shuffle_turn_on": {
+        "message": "Nyalakan Shuffle"
+    },
+    "player_shuffle_turn_off": {
+        "message": "Matikan Shuffle"
+    },
+    "player_buffer_health": {
+        "message": "Status Buffer"
+    },
+    "player_playback_rate": {
+        "message": "Kecepatan Putar"
+    },
+    "player_shortcuts": {
+        "message": "Pintasan"
+    },
+    "player_fullscreen_with_channels": {
+        "message": "Fullscreen<br>dengan Channel"
+    },
+    "player_open_channel_newtab": {
+        "message": "Buka channel di tab baru"
+    },
+    "player_open_multistream_channel": {
+        "message": "Tambah channel ke multistream"
+    },
+    "player_close_multistream_channel": {
+        "message": "Hapus channel dari multistream"
+    },
+    "player_reload_multistream_channel": {
+        "message": "Muat ulang channel"
+    },
+    "iptv_channels": {
+        "message": "Channel"
+    },
+    "iptv_search_channels": {
+        "message": "Cari Channel"
+    },
+    "iptv_songs": {
+        "message": "Lagu"
+    },
+    "iptv_search_songs": {
+        "message": "Cari Lagu"
+    },
+    "iptv_deep_search_channels": {
+        "message": "Sertakan judul program saat pencarian"
+    },
+    "iptv_filter_favorites": {
+        "message": "Tampilkan favorit"
+    },
+    "iptv_filter_history": {
+        "message": "Tampilkan riwayat"
+    },
+    "iptv_filter_all": {
+        "message": "Tampilkan semua channel"
+    },
+    "iptv_add_favorite": {
+        "message": "Tambah ke favorit"
+    },
+    "iptv_remove_favorite": {
+        "message": "Hapus dari favorit"
+    },
+    "iptv_favorites_empty": {
+        "message": "Belum ada channel favorit di playlist ini."
+    },
+    "iptv_history_empty": {
+        "message": "Belum ada riwayat channel di playlist ini."
+    },
+    "iptv_epg_reminder_soon": {
+        "message": "Akan segera mulai"
+    },
+    "iptv_epg_reminder_play": {
+        "message": "Putar Sekarang"
+    },
+    "iptv_epg_reminder_cancel": {
+        "message": "Batal"
+    },
+    "iptv_epg_reminder_title": {
+        "message": "Klik kanan biar channel kebuka pas program-nya mulai"
+    },
+    "iptv_epg_no_data": {
+        "message": "Tidak ada info"
+    },
+    "iptv_epg_schedule": {
+        "message": "Jadwal"
+    },
+    "iptv_epg_duration": {
+        "message": "Durasi"
+    },
+    "iptv_epg_loading_title": {
+        "message": "Memuat EPG"
+    },
+    "iptv_epg_loading": {
+        "message": "Memuat"
+    },
+    "iptv_epg_loaded": {
+        "message": "Selesai dimuat"
+    },
+    "iptv_epg_loaded_msg": {
+        "message": "$NUM_CHANNELS$ channel & $NUM_PROGRAMS$ program",
+        "description": "Example: 45 channels and 1280 programs",
+        "placeholders": {
+            "num_channels": {
+                "content": "$1",
+                "example": "45"
+            },
+            "num_programs": {
+                "content": "$2",
+                "example": "1280"
+            }
+        }
+    },
+    "iptv_epg_error": {
+        "message": "Error"
+    },
+    "iptv_epg_error_empty": {
+        "message": "EPG kosong"
+    },
+    "iptv_epg_error_parse": {
+        "message": "Parsing EPG gagal"
+    },
+    "iptv_epg_error_request": {
+        "message": "Request gagal"
+    },
+    "iptv_epg_error_http": {
+        "message": "HTTP Error"
+    },
+    "iptv_epg_error_size": {
+        "message": "Ukuran file kebesaran"
+    },
+    "shortcut_shortcuts_key": {
+        "message": "/ atau ?"
+    },
+    "shortcut_shortcuts": {
+        "message": "Buka / Tutup Pintasan"
+    },
+    "shortcut_play_pause_key": {
+        "message": "Spasi",
+        "description": "Space bar key"
+    },
+    "shortcut_play_pause": {
+        "message": "Putar / Jeda"
+    },
+    "shortcut_volume_up": {
+        "message": "Volume naik"
+    },
+    "shortcut_volume_down": {
+        "message": "Volume turun"
+    },
+    "shortcut_previous_channel": {
+        "message": "IPTV: Channel sebelumnya"
+    },
+    "shortcut_next_channel": {
+        "message": "IPTV: Channel berikutnya"
+    },
+    "shortcut_last_channel": {
+        "message": "IPTV: Channel terakhir"
+    },
+    "shortcut_rewind": {
+        "message": "Mundur &nbsp; -5 dtk",
+        "description": "Rewind   -5s"
+    },
+    "shortcut_fast_forward": {
+        "message": "Maju &nbsp; +5 dtk",
+        "description": "Fast forward   +5s"
+    },
+    "shortcut_playrate_up": {
+        "message": "Tambah kecepatan putar"
+    },
+    "shortcut_playrate_down": {
+        "message": "Kurangi kecepatan putar"
+    },
+    "shortcut_fullscreen": {
+        "message": "Fullscreen / Keluar Fullscreen"
+    },
+    "shortcut_mute": {
+        "message": "Bisukan / Suarakan"
+    },
+    "shortcut_subtitles": {
+        "message": "Subtitle ON / OFF"
+    },
+    "shortcut_subtitles_decrease": {
+        "message": "Perkecil ukuran subtitle"
+    },
+    "shortcut_subtitles_increase": {
+        "message": "Perbesar ukuran subtitle"
+    },
+    "subtitle_title": {
+        "message": "Subtitle"
+    },
+    "subtitle_upload": {
+        "message": "Unggah subtitle (.srt / .vtt)"
+    },
+    "subtitle_drop": {
+        "message": "Atau drop berkas .srt / .vtt di sini"
+    },
+    "subtitle_none": {
+        "message": "Belum ada subtitle dimuat"
+    },
+    "subtitle_off": {
+        "message": "Matikan subtitle"
+    },
+    "subtitle_clear_all": {
+        "message": "Hapus semua subtitle"
+    },
+    "subtitle_active": {
+        "message": "Aktif"
+    },
+    "subtitle_loaded": {
+        "message": "$count$ subtitle dimuat",
+        "placeholders": {
+            "count": {
+                "content": "$1",
+                "example": "1"
+            }
+        }
+    },
+    "subtitle_invalid": {
+        "message": "Berkas tidak valid atau kosong"
+    },
+    "subtitle_delay": {
+        "message": "Geser waktu (detik)"
+    },
+    "subtitle_size": {
+        "message": "Ukuran teks"
+    },
+    "subtitle_position": {
+        "message": "Posisi vertikal"
+    },
+    "subtitle_background": {
+        "message": "Latar belakang"
+    },
+    "subtitle_reset": {
+        "message": "Reset"
+    }
+}

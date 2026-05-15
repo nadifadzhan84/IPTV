@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pengaturan — Yoyong Masamba TV</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" type="text/css" href="settings.min.css" media="all">
+<link rel="stylesheet" type="text/css" href="/android/brand.css" media="all">
+<link rel="icon" type="image/png" href="/play-on.png">
+</head>
+<body>
+<div class="settings-content">
+  <div class="group main-group">
+    <p class="p1">Pengaturan Aplikasi</p>
+    <p class="p2" title="Buka tautan .mpd, .m3u8, .m3u secara otomatis di pemutar">
+      <span>Autoplay tautan media</span>
+      <label class="switch"><input class="checkbox" type="checkbox" name="active" checked="checked"> <span class="slider"></span></label>
+    </p>
+  </div>
+
+  <div class="group advanced-settings-group">
+    <p class="p1">Opsi Lanjutan</p>
+    <div class="advanced-settings">
+      <div class="group-header">Pengaturan Player</div>
+      <div class="group-setting" title="Bahasa audio default untuk multi-track">
+        <div class="label">Bahasa audio default</div>
+        <div class="control">
+          <select class="dropdown" name="audioLang">
+            <option value="id">Indonesia</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italian</option>
+            <option value="jp">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="ru">Russian</option>
+            <option value="ar">Arabic</option>
+            <option value="pl">Polish</option>
+          </select>
+        </div>
+      </div>
+      <div class="group-setting" title="Audio Gain & Compressor menormalkan volume">
+        <div class="label">Aktifkan Audio Gain &amp; Compressor</div>
+        <div class="control"><label class="switch"><input class="checkbox" type="checkbox" name="compressorEnabled"> <span class="slider"></span></label></div>
+      </div>
+      <div class="group-setting" title="Cegah stalling dengan SmartBuffer">
+        <div class="label">Aktifkan SmartBuffer</div>
+        <div class="control"><label class="switch"><input class="checkbox" type="checkbox" name="smartBuffer" checked="checked"> <span class="slider"></span></label></div>
+      </div>
+
+      <div class="group-header">Pengaturan EPG</div>
+      <div class="group-setting" title="Aktifkan parser EPG di IPTV Player">
+        <div class="label">Aktifkan EPG di IPTV Player</div>
+        <div class="control"><label class="switch"><input class="checkbox" type="checkbox" name="epgEnabled" checked="checked"> <span class="slider"></span></label></div>
+      </div>
+      <div class="group-setting" title="Tampilkan EPG hanya saat tombol X ditahan">
+        <div class="label">Hanya tampilkan EPG saat menekan [X]</div>
+        <div class="control"><label class="switch"><input class="checkbox" type="checkbox" name="epgKeypress"> <span class="slider"></span></label></div>
+      </div>
+      <div class="group-setting" title="Hari EPG yang dimuat (default 1)">
+        <div class="label">Jumlah hari EPG <i class="fas fa-triangle-exclamation" style="color:#FFD43B;"></i></div>
+        <div class="control"><input type="number" min="1" max="3" value="1" name="epgDays" required></div>
+      </div>
+
+      <div class="group-header">Opsi DRM</div>
+      <div class="group-setting" title="Nonaktifkan request GET ClearKey global">
+        <div class="label">Nonaktifkan GET ClearKey, hanya POST</div>
+        <div class="control"><label class="switch"><input class="checkbox" type="checkbox" name="ckGetBypass"> <span class="slider"></span></label></div>
+      </div>
+      <div class="group-setting" title="Cache POST ClearKey selama X detik">
+        <div class="label">Cache POST ClearKey (detik)</div>
+        <div class="control"><input type="number" min="0" max="100000" value="10" name="ckPostCache" required></div>
+      </div>
+      <div class="group-setting" title="Pakai server Widevine kustom">
+        <div class="label">Pakai server Widevine kustom</div>
+        <div class="control"><label class="switch"><input class="checkbox" type="checkbox" name="customWV"> <span class="slider"></span></label></div>
+      </div>
+      <div class="group-setting textarea-row">
+        <div class="control"><div class="data customWV_data"><textarea class="textarea" name="customWV_data"></textarea> <input type="button" class="save" name="customWV_data" value="Simpan"> <span class="msg customWV_data">&nbsp;</span><br></div></div>
+      </div>
+      <div class="group-setting" title="Pakai daftar ClearKey kustom">
+        <div class="label">Pakai daftar ClearKey kustom</div>
+        <div class="control"><label class="switch"><input class="checkbox" type="checkbox" name="customCK"> <span class="slider"></span></label></div>
+      </div>
+      <div class="group-setting textarea-row">
+        <div class="control"><div class="data customCK_data"><textarea class="textarea" name="customCK_data"></textarea> <input type="button" class="save" name="customCK_data" value="Simpan"> <span class="msg customCK_data">&nbsp;</span><br></div></div>
+      </div>
+
+      <div class="group-header">Update</div>
+      <div class="group-setting">
+        <div class="label">Cek update aplikasi & playlist sekarang</div>
+        <div class="control"><button id="ym-check-update-btn">Cek Update</button></div>
+      </div>
+      <div class="group-setting">
+        <div class="label">Status terakhir</div>
+        <div class="control"><span id="ym-update-status">—</span></div>
+      </div>
+
+      <div class="group-header">Pengaturan Aplikasi</div>
+      <div class="group-setting textarea-row">
+        <div class="label">Domain yang diabaikan saat autoplay</div>
+        <div class="ignore-domains-container" id="ignoreDomainsContainer">
+          <input type="text" id="ignoreDomains" placeholder="Tambah domain (contoh: github.com)">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="importExport">
+    <button id="exportBtn">Ekspor Konfigurasi</button>
+    <input type="file" id="importInput" accept=".json" style="display:none">
+    <button id="importBtn">Impor Konfigurasi</button>
+    <span id="importStatus"></span>
+  </div>
+</div>
+<script src="/android/messages.js"></script>
+<script src="/android/chrome-shim.js"></script>
+<script src="settings.min.js"></script>
+<script src="/android/update-notifier.js"></script>
+</body>
+</html>

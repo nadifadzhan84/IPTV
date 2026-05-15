@@ -1,0 +1,291 @@
+PANDUAN BUILD APK V6 / V7 DAN UPLOAD KE CLOUDFLARE
+Yoyong Masamba TV
+
+======================================================================
+RINGKASAN
+======================================================================
+
+Ada 2 jenis update:
+
+1. UPDATE PLAYLIST / CHANNEL
+   - Tidak perlu Android Studio.
+   - Tidak perlu keystore.
+   - Cukup upload file .m3u ke dashboard Cloudflare:
+     https://yoyong-update-worker.yoyongmasamba.workers.dev/admin
+
+2. UPDATE APLIKASI APK, misalnya v6, v7, dst
+   - Harus buat APK baru dulu dari project Android.
+   - APK harus ditandatangani pakai keystore yang sama dengan v5:
+     yoyong-release.jks
+   - Setelah APK jadi, upload manual ke dashboard Cloudflare:
+     https://yoyong-update-worker.yoyongmasamba.workers.dev/admin
+
+
+======================================================================
+FILE PENTING YANG HARUS DISIMPAN
+======================================================================
+
+1. Keystore:
+   D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\yoyong-release.jks
+
+2. Alias keystore:
+   yoyong-release
+
+3. Password keystore:
+   Simpan di tempat aman.
+   Jangan upload ke GitHub.
+   Jangan tulis di repo public.
+
+4. APK v5 yang sekarang dipakai:
+   D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\Yoyong-Masamba-TV_v5.apk
+
+
+======================================================================
+ATURAN PALING PENTING
+======================================================================
+
+1. versionCode harus selalu naik.
+
+   Contoh:
+   v5 = versionCode 5, versionName 5.0.0
+   v6 = versionCode 6, versionName 6.0.0
+   v7 = versionCode 7, versionName 7.0.0
+
+2. Package name harus tetap sama:
+
+   com.iptv.androidplayer
+
+3. APK harus ditandatangani dengan keystore yang sama:
+
+   yoyong-release.jks
+
+4. Jangan upload APK debug.
+
+   Yang benar:
+   app-release.apk atau APK release signed.
+
+   Yang jangan dipakai untuk update user:
+   app-debug.apk
+
+
+======================================================================
+CARA UPDATE PLAYLIST / CHANNEL
+======================================================================
+
+Ini cara paling mudah, tidak perlu build APK.
+
+1. Edit file playlist .m3u di laptop.
+
+2. Buka dashboard:
+   https://yoyong-update-worker.yoyongmasamba.workers.dev/admin
+
+3. Login pakai ADMIN_TOKEN.
+
+4. Di bagian Upload Playlist, pilih file .m3u terbaru.
+
+5. Klik Upload / Submit.
+
+6. Selesai.
+
+User v5 ke atas akan mengambil playlist terbaru dari Cloudflare Worker.
+
+
+======================================================================
+CARA BUAT APK V6 / V7 LEWAT ANDROID STUDIO
+======================================================================
+
+Gunakan cara ini kalau ada perubahan aplikasi, bukan sekadar playlist.
+
+1. Buka Android Studio.
+
+2. Buka folder project Android Yoyong Masamba TV.
+
+3. Buka file:
+   app\build.gradle
+
+4. Ubah versi.
+
+   Contoh untuk v6:
+
+   versionCode 6
+   versionName "6.0.0"
+
+   Contoh untuk v7:
+
+   versionCode 7
+   versionName "7.0.0"
+
+5. Tunggu Gradle sync selesai.
+
+6. Klik menu:
+   Build -> Generate Signed Bundle / APK
+
+7. Pilih:
+   APK
+
+8. Klik Next.
+
+9. Pada Key store path, pilih file:
+   D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\yoyong-release.jks
+
+10. Isi data signing:
+
+    Key store password:
+    isi password keystore yang benar
+
+    Key alias:
+    yoyong-release
+
+    Key password:
+    isi password key yang benar
+    biasanya sama dengan password keystore, kalau dulu dibuat sama
+
+11. Klik Next.
+
+12. Pilih build variant:
+    release
+
+13. Klik Finish.
+
+14. Tunggu build selesai.
+
+15. APK hasil build biasanya ada di:
+    app\build\outputs\apk\release\app-release.apk
+
+
+======================================================================
+CEK APK SEBELUM UPLOAD
+======================================================================
+
+Sebelum upload ke Cloudflare, cek dulu versionCode dan versionName.
+
+Buka PowerShell di folder:
+D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG
+
+Jalankan:
+
+.\IPTVAndroidPlayer\.tools\android-sdk\build-tools\35.0.0\aapt.exe dump badging "PATH_KE_APK_RELEASE"
+
+Contoh:
+
+.\IPTVAndroidPlayer\.tools\android-sdk\build-tools\35.0.0\aapt.exe dump badging "D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\app\build\outputs\apk\release\app-release.apk"
+
+Pastikan hasilnya berisi:
+
+package: name='com.iptv.androidplayer'
+versionCode='6'
+versionName='6.0.0'
+
+Kalau mau cek tanda tangan APK:
+
+$env:JAVA_HOME = "D:\DATAKU\MY DRIVE\IPTV\IPTV ANDROID YOYONG\IPTVAndroidPlayer\.tools\jdk\jdk-17.0.19+10"
+.\IPTVAndroidPlayer\.tools\android-sdk\build-tools\35.0.0\apksigner.bat verify --print-certs "PATH_KE_APK_RELEASE"
+
+Fingerprint SHA-256 harus sama dengan APK v5:
+
+61:01:EB:F5:EB:11:02:A4:F6:8C:0A:FD:AF:85:CE:C6:BD:1A:95:76:4C:32:24:75:1E:EA:23:B7:AC:73:70:75
+
+
+======================================================================
+CARA UPLOAD APK V6 / V7 KE CLOUDFLARE
+======================================================================
+
+1. Buka:
+   https://yoyong-update-worker.yoyongmasamba.workers.dev/admin
+
+2. Login pakai ADMIN_TOKEN.
+
+3. Di bagian Upload APK, pilih APK release yang sudah dibuat.
+
+4. Isi:
+
+   Untuk v6:
+   versionCode = 6
+   versionName = 6.0.0
+   changelog = isi catatan perubahan
+
+   Untuk v7:
+   versionCode = 7
+   versionName = 7.0.0
+   changelog = isi catatan perubahan
+
+5. Klik Submit / Upload APK.
+
+6. Selesai.
+
+User v5 ke atas akan cek ke Cloudflare Worker. Kalau versionCode di server
+lebih tinggi dari APK yang terpasang, app akan menampilkan dialog update.
+
+
+======================================================================
+JIKA USER TIDAK MUNCUL DIALOG UPDATE
+======================================================================
+
+Cek ini:
+
+1. User harus sudah memakai APK v5 atau lebih baru.
+
+2. versionCode APK yang diupload harus lebih tinggi dari versi user.
+
+   Contoh:
+   User punya v5, maka server harus v6 atau lebih tinggi.
+
+3. APK harus sudah berhasil upload di dashboard Cloudflare.
+
+4. Endpoint ini harus menunjukkan versi terbaru:
+   https://yoyong-update-worker.yoyongmasamba.workers.dev/api/version
+
+5. Internet user harus aktif.
+
+6. Kalau Android meminta izin "Install dari sumber tidak dikenal",
+   user harus mengaktifkan izin itu untuk aplikasi Yoyong Masamba TV.
+
+
+======================================================================
+JIKA INSTALL UPDATE GAGAL
+======================================================================
+
+Kemungkinan penyebab:
+
+1. APK ditandatangani dengan keystore berbeda.
+   Solusi: build ulang APK pakai yoyong-release.jks yang benar.
+
+2. versionCode tidak naik.
+   Solusi: naikkan versionCode, misalnya dari 6 ke 7.
+
+3. Package name berubah.
+   Solusi: pastikan tetap com.iptv.androidplayer.
+
+4. Yang diupload adalah APK debug.
+   Solusi: upload APK release signed.
+
+5. Password atau alias keystore salah.
+   Solusi: jangan buat keystore baru. Pakai yoyong-release.jks dan alias
+   yoyong-release.
+
+
+======================================================================
+CATATAN PENTING
+======================================================================
+
+Cloudflare Worker hanya untuk menyimpan dan membagikan playlist/APK.
+Cloudflare tidak membuat APK.
+
+Untuk playlist:
+cukup upload .m3u ke Cloudflare.
+
+Untuk APK:
+buat APK release signed dulu di Android Studio, baru upload ke Cloudflare.
+
+Jangan hilangkan file:
+yoyong-release.jks
+
+Kalau file keystore hilang, update aplikasi ke user lama bisa gagal dan user
+mungkin harus uninstall lalu install ulang.
+
+
+Buka https://yoyong-update-worker.yoyongmasamba.workers.dev/admin
+Login pakai ADMIN_TOKEN
+Upload Yoyong-Masamba-TV_v6.apk
+Isi versionCode = 6, versionName = 6.0.0
+Submit → semua user v5 langsung dapat notif update

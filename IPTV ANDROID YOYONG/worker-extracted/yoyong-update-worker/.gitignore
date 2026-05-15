@@ -1,0 +1,9 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+*.log
+dist/
+.DS_Store
+# APK builds (jangan commit binary)
+*.apk

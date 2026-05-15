@@ -1,0 +1,51 @@
+# Cloudflare Worker config untuk Yoyong-Masamba TV update server.
+#
+# Sebelum deploy:
+#   1. Login: npx wrangler login
+#   2. Buat KV namespace:
+#        npx wrangler kv namespace create YOYONG_KV
+#        npx wrangler kv namespace create YOYONG_KV --preview
+#      Tempelkan id + preview_id ke section [[kv_namespaces]] di bawah.
+#   3. Buat R2 bucket:
+#        npx wrangler r2 bucket create yoyong-apks
+#   4. Set secret admin token:
+#        npx wrangler secret put ADMIN_TOKEN
+#   5. Deploy:
+#        npm run deploy
+
+name = "yoyong-update-worker"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Optional: kalau punya domain sendiri, aktifkan route di bawah ini.
+# routes = [
+#   { pattern = "update.yourdomain.com/*", custom_domain = true }
+# ]
+
+[vars]
+# Versi default APK yang akan dipakai kalau KV belum di-seed.
+# Override-able kapan saja via POST /api/admin/release.
+DEFAULT_VERSION_CODE = "4"
+DEFAULT_VERSION_NAME = "4.0.0"
+
+# Path objek APK di R2 yang akan dipakai untuk /api/download
+# (versi spesifik bisa di-override via query ?v=)
+DEFAULT_APK_KEY = "apks/yoyong-v4.apk"
+
+# Berapa detik response /api/playlist.m3u boleh di-cache di edge CF & client.
+PLAYLIST_CACHE_TTL = "60"
+
+[[kv_namespaces]]
+binding = "YOYONG_KV"
+id = "9ad63d18efc54d0289a32e187433023a"
+preview_id = "5e550fe09cc04556ac7321a0ca301bef"
+
+[[r2_buckets]]
+binding = "YOYONG_R2"
+bucket_name = "yoyong-apks"
+preview_bucket_name = "yoyong-apks"
+
+# ADMIN_TOKEN di-set lewat: npx wrangler secret put ADMIN_TOKEN
+# Jangan pernah tulis token di file ini.

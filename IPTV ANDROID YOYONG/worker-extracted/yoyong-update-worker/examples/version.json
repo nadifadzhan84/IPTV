@@ -1,0 +1,10 @@
+{
+  "versionCode": 4,
+  "versionName": "4.0.0",
+  "apkKey": "apks/yoyong-v4.apk",
+  "url": "/api/download?v=4",
+  "changelog": "Versi awal yang di-seed. Contoh isi field changelog yang akan tampil di dialog update aplikasi.",
+  "sha256": "REPLACE_DENGAN_SHA256_APK",
+  "sizeBytes": 6291456,
+  "releasedAt": "2025-05-12T00:00:00.000Z"
+}
