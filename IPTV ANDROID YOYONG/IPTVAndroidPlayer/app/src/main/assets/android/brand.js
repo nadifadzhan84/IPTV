@@ -636,19 +636,41 @@
       return false;
     }
     var url = String(channel.url);
-    if (/\.(m3u8|mpd|mp4|m4v|webm)(\?|#|$)/i.test(url)) {
+    // Hindari kalau ExoPlayer/JW bisa langsung tangani via HTML5/HLS.js/Shaka di WebView.
+    if (/\.(m3u8|mpd|mp4|m4v|webm|mov|mkv|webm)(\?|#|$)/i.test(url)) {
       return false;
     }
+    // Stream langsung MPEG-TS atau path /mpegts -> native pasti lebih cocok.
     if (/\.(ts)(\?|#|$)/i.test(url) || /\/mpegts(\?|#|$)/i.test(url)) {
       return true;
     }
     try {
       var parsed = new URL(url, location.href);
+      if (!/^https?:$/i.test(parsed.protocol)) {
+        return false;
+      }
       var parts = parsed.pathname.split("/").filter(Boolean);
       var last = parts[parts.length - 1] || "";
-      return /^https?:$/i.test(parsed.protocol) &&
-        /^\d+$/.test(last.replace(/\.ts$/i, "")) &&
-        (parts.length >= 3 || parsed.port);
+      var lastNoExt = last.replace(/\.(ts|mpegts)$/i, "");
+      // Pola umum Xtream Codes:
+      //   /live/<user>/<pass>/<id>(.ts)
+      //   /movie/<user>/<pass>/<id>(.ext)
+      //   /series/<user>/<pass>/<id>(.ext)
+      //   /stream/<id> atau /play/<id>
+      //   /<user>/<pass>/<id>          <-- pola yang dipakai NatGeo (aflaxtv)
+      var xtreamSegments = /(?:^|\/)(live|movie|series|stream|play|vod|hls|ts|mpegts|tracks)(?:\/|$)/i;
+      if (xtreamSegments.test(parsed.pathname)) {
+        return true;
+      }
+      // Port non-standar (umum dipakai Xtream: 8000/8080/8888/2052/2086/2095/dst.)
+      // + path dalam (>=3 segmen) + tanpa ekstensi web umum -> kandidat.
+      var nonWebExt = !/\.(htm|html|xml|json|js|css|jpg|jpeg|png|gif|svg|webp|txt|pdf)$/i.test(last);
+      var hasPort = !!parsed.port;
+      if (parts.length >= 3 && nonWebExt && hasPort) {
+        return true;
+      }
+      // Fallback: last segment digit murni dan path cukup dalam.
+      return /^\d+$/.test(lastNoExt) && (parts.length >= 3 || hasPort);
     } catch (error) {
       return false;
     }
@@ -658,7 +680,11 @@
     if (!channel || !channel.url || !window.AndroidBridge || typeof window.AndroidBridge.playNativePlayer !== "function") {
       return false;
     }
-    if (!isNativeStreamCandidate(channel)) {
+    // Pada "direct" kita hanya pakai jalur native bila URL terlihat seperti Xtream/MPEG-TS.
+    // Pada "error" (JWPlayer sudah gagal), kita selalu coba native sebagai penyelamat,
+    // bahkan kalau pola URL tidak terdeteksi -- ExoPlayer jauh lebih toleran daripada
+    // HTML5 video di WebView untuk format IPTV.
+    if (reason !== "error" && !isNativeStreamCandidate(channel)) {
       return false;
     }
     if (state.nativeFallbackUrl === channel.url && reason === "error") {
